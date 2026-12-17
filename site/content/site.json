@@ -27,24 +27,7 @@
     }
   ],
   "defaultLanguage": "de",
-  "social": [
-    {
-      "label": "Playtipus Games",
-      "url": "https://playtipus.games"
-    },
-    {
-      "label": "Praxis Beweggründe",
-      "url": "https://bwggrn.de"
-    },
-    {
-      "label": "YouTube",
-      "url": "https://www.youtube.com/@derspringende"
-    },
-    {
-      "label": "Playful Passage",
-      "url": "https://playfulpassage.substack.com"
-    }
-  ],
+  "social": [],
   "newsletter": {
     "provider": "ghost",
     "buttonColor": "#222222",
@@ -67,7 +50,7 @@
       "intro": "Ich gestalte [Spiele](https://playtipus.games), arbeite als systemischer [Psychotherapeut](https://bwggrn.de) (i.A.), experimentiere mit [Podcasting](https://www.derspringen.de/) und liebe es zu improvisieren.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9) ist meine Heimatstadt und mein aktueller Wohnort.\n\nIch biete psychologische [Beratung](https://bwggrn.de) (online oder offline im Raum Rosenheim).\n\nNeue Menschen kennenzulernen ist mir eine Freude! Schreib einfach ein [Hallo](mailto:hello@danielstofft.com).",
       "cta": [],
       "nav": {
-        "blog": "texte"
+        "blog": ""
       },
       "sections": [
         {
@@ -94,30 +77,42 @@
               "url": "https://www.derspringen.de/",
               "text": "Mein Podcast mit Jonas: zwei Freunde, ein Tisch, Kopf aus, Ton an."
             }
-          ]
+          ],
+          "hidden": true
         }
       ],
       "newsletter": {
         "label": "newsletter",
         "title": "Playful Passage",
-        "text": "Ab und zu verschicke ich eine E-Mail mit verspielten Gedanken über das moderne Leben:",
-        "site": "https://www.playtipus.games/",
-        "link": "https://www.playtipus.games/tag/playful-passage/",
-        "linkLabel": "Alle Ausgaben lesen",
-        "pitch": "Kostenlos, unregelmäßig, ohne Spam. Abmelden geht jederzeit."
+        "text": "Ab und zu verschicke ich eine E-Mail mit meinen frischesten Ideen und Erkenntnissen der letzten Zeit.",
+        "site": "",
+        "pitch": "Kostenlos, unregelmäßig, ohne Spam. Abmelden geht jederzeit.",
+        "button": "Zur Playful Passage",
+        "buttonUrl": "https://www.playtipus.games/tag/playful-passage/",
+        "archiveLabel": "Oder alle Ausgaben hier lesen"
       },
       "pages": [
         {
           "slug": "kontakt",
           "title": "kontakt",
           "heading": "Schreib einfach ein Hallo.",
-          "inNav": true,
+          "inNav": false,
           "newsletter": false,
           "body": "Neue Menschen kennenzulernen ist mir eine Freude!\n\n- E-Mail: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Psychologische Beratung (online oder offline im Raum Rosenheim): [bwggrn.de](https://bwggrn.de)\n- Spiele: [playtipus.games](https://playtipus.games)\n- Ort: [Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+        },
+        {
+          "slug": "gaestebuch",
+          "title": "Gästebuch",
+          "heading": "Gästebuch",
+          "label": "",
+          "inNav": false,
+          "guestbook": true,
+          "body": "Schön, dass du vorbeischaust. Hinterlass mir ein paar Zeilen – ich freue mich über jeden Gruß und trage ihn hier ein.",
+          "button": "Ins Gästebuch schreiben"
         }
       ],
-      "blogTitle": "Texte",
-      "blogIntro": "Gedanken, Notizen und Fundstücke.",
+      "blogTitle": "Alle Ausgaben",
+      "blogIntro": "Die Playful Passage zum Nachlesen – auf Deutsch.",
       "latestCount": 5,
       "footer": "",
       "labels": {
@@ -128,8 +123,14 @@
         "email": "E-Mail",
         "back": "zurück",
         "topics": "themen",
-        "original": "Zuerst erschienen bei"
-      }
+        "original": "Zuerst erschienen bei",
+        "contact": "Kontakt",
+        "mailHello": "Hallo Daniel",
+        "mailGuestbook": "Gästebuch-Eintrag",
+        "guestbookEmpty": "Noch keine weiteren Einträge.",
+        "guestbook": "Gästebuch"
+      },
+      "showLatest": false
     },
     "en": {
       "title": "Daniel Geronimo Stofft: Systemic Therapy, Game Design and Improv Theatre",
@@ -140,7 +141,7 @@
       "intro": "I design [games](https://playtipus.games), work as a systemic [psychotherapist](https://bwggrn.de), experiment with [podcasting](https://www.youtube.com/@derspringende), and love to improvise.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9), Germany, is my home town and current place of residence.\n\nPsychological [Counseling](https://bwggrn.de) – online and offline in Rosenheim.\n\nIt is a pleasure for me to connect with new people. So just write me a [hello](mailto:hello@danielstofft.com).",
       "cta": [],
       "nav": {
-        "blog": "writing"
+        "blog": ""
       },
       "sections": [
         {
@@ -167,30 +168,42 @@
               "url": "https://www.derspringen.de/",
               "text": "My German podcast with Jonas: two friends, one table, new views."
             }
-          ]
+          ],
+          "hidden": true
         }
       ],
       "newsletter": {
         "label": "newsletter",
         "title": "Playful Passage",
-        "text": "Sparingly, I send out an email with playful reflections about modern life:",
-        "site": "https://passage.playtipus.games/",
-        "link": "https://playfulpassage.substack.com",
-        "linkLabel": "Read past issues",
-        "pitch": "Free, occasional, no spam. Unsubscribe anytime."
+        "text": "Every now and then I send an email with my freshest ideas and latest insights.",
+        "site": "",
+        "pitch": "Free, occasional, no spam. Unsubscribe anytime.",
+        "button": "Go to Playful Passage",
+        "buttonUrl": "https://playfulpassage.substack.com",
+        "archiveLabel": "Or read all issues here"
       },
       "pages": [
         {
           "slug": "contact",
           "title": "contact",
           "heading": "Just write me a hello.",
-          "inNav": true,
+          "inNav": false,
           "newsletter": false,
           "body": "It is a pleasure for me to connect with new people.\n\n- Email: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Psychological counseling (online and offline in Rosenheim): [bwggrn.de](https://bwggrn.de)\n- Games: [playtipus.games](https://playtipus.games)\n- Location: [Rosenheim, Germany](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+        },
+        {
+          "slug": "guestbook",
+          "title": "Guestbook",
+          "heading": "Guestbook",
+          "label": "",
+          "inNav": false,
+          "guestbook": true,
+          "body": "Nice of you to stop by. Leave me a few lines – I enjoy every hello and will add it here.",
+          "button": "Sign the guestbook"
         }
       ],
-      "blogTitle": "Writing",
-      "blogIntro": "Thoughts, notes and finds.",
+      "blogTitle": "All issues",
+      "blogIntro": "Playful Passage to read here – in English.",
       "latestCount": 5,
       "footer": "",
       "labels": {
@@ -201,8 +214,14 @@
         "email": "Email",
         "back": "back",
         "topics": "topics",
-        "original": "First published at"
-      }
+        "original": "First published at",
+        "contact": "Contact",
+        "mailHello": "Hello Daniel",
+        "mailGuestbook": "Guestbook entry",
+        "guestbookEmpty": "No further entries yet.",
+        "guestbook": "Guestbook"
+      },
+      "showLatest": false
     },
     "es": {
       "title": "Daniel Geronimo Stofft: terapia sistémica, diseño de juegos e improvisación teatral",
@@ -213,7 +232,7 @@
       "intro": "Diseño [juegos](https://playtipus.games), trabajo como [psicoterapeuta](https://bwggrn.de) sistémico (en formación), experimento con el [podcasting](https://www.youtube.com/@derspringende) y me encanta improvisar.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9) (Alemania) es mi ciudad natal y mi lugar de residencia actual.\n\nOfrezco [asesoramiento psicológico y coaching](https://bwggrn.de), en línea o en persona en Rosenheim.\n\nConocer gente nueva es un placer para mí. Escríbeme un [hola](mailto:hello@danielstofft.com) ([hello@danielstofft.com](mailto:hello@danielstofft.com)).",
       "cta": [],
       "nav": {
-        "blog": "textos"
+        "blog": ""
       },
       "sections": [
         {
@@ -240,30 +259,42 @@
               "url": "https://www.derspringen.de/",
               "text": "Mi pódcast en alemán con Jonas: dos amigos, una mesa, otra mirada."
             }
-          ]
+          ],
+          "hidden": true
         }
       ],
       "newsletter": {
         "label": "newsletter",
         "title": "Playful Passage",
-        "text": "De vez en cuando envío un correo con reflexiones lúdicas sobre la vida moderna:",
-        "site": "https://passage.playtipus.games/",
-        "link": "https://playfulpassage.substack.com",
-        "linkLabel": "Leer ediciones anteriores",
-        "pitch": "Gratis, de vez en cuando, sin spam. Puedes darte de baja cuando quieras."
+        "text": "De vez en cuando envío un correo con mis ideas más frescas y lo último que he aprendido.",
+        "site": "",
+        "pitch": "Gratis, de vez en cuando, sin spam. En inglés.",
+        "button": "Ir a Playful Passage",
+        "buttonUrl": "https://playfulpassage.substack.com",
+        "archiveLabel": "O lee aquí todas las ediciones"
       },
       "pages": [
         {
           "slug": "contacto",
           "title": "contacto",
           "heading": "Escríbeme un hola.",
-          "inNav": true,
+          "inNav": false,
           "newsletter": false,
           "body": "Conocer gente nueva es un placer para mí.\n\n- Correo: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Asesoramiento psicológico y coaching (en línea o en persona en Rosenheim): [bwggrn.de](https://bwggrn.de)\n- Juegos: [playtipus.games](https://playtipus.games)\n- Lugar: [Rosenheim (Alemania)](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+        },
+        {
+          "slug": "libro-de-visitas",
+          "title": "Libro de visitas",
+          "heading": "Libro de visitas",
+          "label": "",
+          "inNav": false,
+          "guestbook": true,
+          "body": "Qué bien que pases por aquí. Déjame unas líneas: me alegra cada saludo y lo añadiré aquí.",
+          "button": "Escribir en el libro de visitas"
         }
       ],
-      "blogTitle": "Textos",
-      "blogIntro": "Pensamientos, notas y hallazgos.",
+      "blogTitle": "Todas las ediciones",
+      "blogIntro": "Playful Passage para leer aquí, en español.",
       "latestCount": 5,
       "footer": "",
       "labels": {
@@ -274,8 +305,14 @@
         "email": "Correo",
         "back": "volver",
         "topics": "temas",
-        "original": "Publicado primero en"
-      }
+        "original": "Publicado primero en",
+        "contact": "Contacto",
+        "mailHello": "Hola Daniel",
+        "mailGuestbook": "Libro de visitas",
+        "guestbookEmpty": "Aún no hay más entradas.",
+        "guestbook": "Libro de visitas"
+      },
+      "showLatest": false
     },
     "fr": {
       "title": "Daniel Geronimo Stofft : thérapie systémique, conception de jeux et théâtre d'improvisation",
@@ -286,7 +323,7 @@
       "intro": "Je conçois des [jeux](https://playtipus.games), je travaille comme [psychothérapeute](https://bwggrn.de) systémique (en formation), j'expérimente le [podcasting](https://www.youtube.com/@derspringende) et j'adore improviser.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9), en Allemagne, est ma ville natale et mon lieu de résidence actuel.\n\nJe propose du [conseil psychologique et du coaching](https://bwggrn.de), en ligne ou en présentiel à Rosenheim.\n\nRencontrer de nouvelles personnes est un plaisir pour moi. Écris-moi simplement un [bonjour](mailto:hello@danielstofft.com) ([hello@danielstofft.com](mailto:hello@danielstofft.com)).",
       "cta": [],
       "nav": {
-        "blog": "textes"
+        "blog": ""
       },
       "sections": [
         {
@@ -313,30 +350,42 @@
               "url": "https://www.derspringen.de/",
               "text": "Mon podcast allemand avec Jonas : deux amis, une table, un regard neuf."
             }
-          ]
+          ],
+          "hidden": true
         }
       ],
       "newsletter": {
         "label": "newsletter",
         "title": "Playful Passage",
-        "text": "De temps en temps, j'envoie un e-mail avec des réflexions ludiques sur la vie moderne :",
-        "site": "https://passage.playtipus.games/",
-        "link": "https://playfulpassage.substack.com",
-        "linkLabel": "Lire les éditions précédentes",
-        "pitch": "Gratuit, de temps en temps, sans spam. Désinscription à tout moment."
+        "text": "De temps en temps, j’envoie un e-mail avec mes idées les plus fraîches et mes dernières découvertes.",
+        "site": "",
+        "pitch": "Gratuit, de temps en temps, sans spam. En anglais.",
+        "button": "Aller à Playful Passage",
+        "buttonUrl": "https://playfulpassage.substack.com",
+        "archiveLabel": "Ou lire tous les numéros ici"
       },
       "pages": [
         {
           "slug": "contact",
           "title": "contact",
           "heading": "Écris-moi simplement un bonjour.",
-          "inNav": true,
+          "inNav": false,
           "newsletter": false,
           "body": "Rencontrer de nouvelles personnes est un plaisir pour moi.\n\n- E-mail : [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Conseil psychologique et coaching (en ligne ou en présentiel à Rosenheim) : [bwggrn.de](https://bwggrn.de)\n- Jeux : [playtipus.games](https://playtipus.games)\n- Lieu : [Rosenheim (Allemagne)](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+        },
+        {
+          "slug": "livre-d-or",
+          "title": "Livre d’or",
+          "heading": "Livre d’or",
+          "label": "",
+          "inNav": false,
+          "guestbook": true,
+          "body": "Merci de passer par ici. Laisse-moi quelques lignes : chaque petit mot me fait plaisir et je l’ajouterai ici.",
+          "button": "Signer le livre d’or"
         }
       ],
-      "blogTitle": "Textes",
-      "blogIntro": "Pensées, notes et trouvailles.",
+      "blogTitle": "Tous les numéros",
+      "blogIntro": "Playful Passage à lire ici, en français.",
       "latestCount": 5,
       "footer": "",
       "labels": {
@@ -347,8 +396,21 @@
         "email": "E-mail",
         "back": "retour",
         "topics": "thèmes",
-        "original": "Publié d’abord sur"
-      }
+        "original": "Publié d’abord sur",
+        "contact": "Contact",
+        "mailHello": "Bonjour Daniel",
+        "mailGuestbook": "Livre d’or",
+        "guestbookEmpty": "Pas encore d’autres messages.",
+        "guestbook": "Livre d’or"
+      },
+      "showLatest": false
     }
-  }
+  },
+  "guestbook": [
+    {
+      "name": "Daniel",
+      "date": "2026-12-17",
+      "text": "Herzlich willkommen! Schön, dass du hier bist."
+    }
+  ]
 }

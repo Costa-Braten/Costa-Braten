@@ -52,9 +52,18 @@
     catch (e) { return d; }
   }
 
+  // a language without its own version of a text falls back to English (then German)
   function postsFor(lang) {
-    var own = posts.filter(function (p) { return !p.draft && (!p.lang || p.lang === lang); });
-    return own.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var bySlug = {};
+    posts.forEach(function (p) {
+      if (p.draft) return;
+      var rank = (!p.lang || p.lang === lang) ? 3 : p.lang === 'en' ? 2 : p.lang === 'de' ? 1 : 0;
+      if (!rank) return;
+      var cur = bySlug[p.slug];
+      if (!cur || rank > cur.rank) bySlug[p.slug] = { rank: rank, p: p };
+    });
+    return Object.keys(bySlug).map(function (k) { return bySlug[k].p; })
+      .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
   }
 
   function renderChrome(lang) {
@@ -81,14 +90,21 @@
         '" data-lang="' + l.code + '" hreflang="' + l.code + '" title="' + esc(l.name || l.code) + '">' + esc(l.label || l.code) + '</a>';
     }).join('<span class="sep">/</span>');
 
+    var L = c.labels || {};
     var social = (site.social || []).map(function (s) {
       return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>';
     });
-    if (site.email) social.unshift('<a href="mailto:' + esc(site.email) + '">' + esc(c.labels && c.labels.email || 'E-Mail') + '</a>');
+    if (site.email) social.unshift('<a href="' + mailto(L.mailHello) + '">' + esc(L.contact || L.email || 'E-Mail') + '</a>');
+    var gb = (c.pages || []).filter(function (p) { return p.guestbook; })[0];
+    if (gb) social.splice(1, 0, '<a href="' + link(lang, gb.slug) + '">' + esc(gb.title) + '</a>');
     document.getElementById('footer').innerHTML =
       '<div class="footer-links">' + social.join('') + '</div>' +
       '<div class="footer-meta"><span>© ' + new Date().getFullYear() + ' ' + esc(site.name) + '</span>' +
       (c.footer ? '<span>' + md.inline(c.footer) + '</span>' : '') + '</div>';
+  }
+
+  function mailto(subject) {
+    return 'mailto:' + esc(site.email) + (subject ? '?subject=' + encodeURIComponent(subject) : '');
   }
 
   function setActive(key) {
@@ -113,7 +129,9 @@
       (c.title ? '<h2>' + esc(c.title) + '</h2>' : '') +
       (c.text ? '<div class="prose">' + md.render(c.text) + '</div>' : '') + form +
       (c.pitch ? '<p class="pitch">' + md.inline(c.pitch) + '</p>' : '') +
+      (c.buttonUrl ? '<p class="nl-go"><a class="btn" href="' + esc(c.buttonUrl) + '" target="_blank" rel="noopener">' + esc(c.button || c.title) + ' →</a></p>' : '') +
       (c.link ? '<p><a class="more" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.linkLabel || c.link) + ' →</a></p>' : '') +
+      (c.archiveLabel && postsFor(lang).length ? '<p class="nl-archive"><a class="more" href="' + link(lang, 'blog') + '">' + esc(c.archiveLabel) + ' →</a></p>' : '') +
       '</section>';
   }
 
@@ -179,14 +197,14 @@
       }).join('') + '</div>' : '') +
       '</section>';
 
-    (c.sections || []).forEach(function (s) { if (s.position !== 'bottom') html += sectionBlock(s); });
+    (c.sections || []).forEach(function (s) { if (!s.hidden && s.position !== 'bottom') html += sectionBlock(s); });
 
-    if (latest.length) {
+    if (latest.length && c.showLatest !== false) {
       html += '<section class="block"><p class="label">' + esc(c.labels.latest) + '</p>' + postList(lang, latest) +
         '<p><a class="more" href="' + link(lang, 'blog') + '">' + esc(c.labels.allPosts) + ' →</a></p></section>';
     }
     html += newsletterBlock(lang);
-    (c.sections || []).forEach(function (s) { if (s.position === 'bottom') html += sectionBlock(s); });
+    (c.sections || []).forEach(function (s) { if (!s.hidden && s.position === 'bottom') html += sectionBlock(s); });
     return html;
   }
 
@@ -205,6 +223,7 @@
       '</section>';
     html += '<div class="m-band">' + newsletterBlock(lang) + '</div>';
     (c.sections || []).forEach(function (s) {
+      if (s.hidden) return;
       html += '<section class="m-cards" id="' + esc(s.id || '') + '"><p class="label">' + esc(s.title) + '</p>' +
         (s.body ? '<div class="prose">' + md.render(s.body) + '</div>' : '') +
         '<div class="m-grid">' + (s.items || []).map(function (it) {
@@ -215,6 +234,7 @@
                         : '<div class="m-card">' + inner + '</div>';
         }).join('') + '</div></section>';
     });
+    if (c.showLatest === false) return html;
     html += '<section class="m-posts"><p class="label">' + esc(c.labels.latest) + '</p>' + postList(lang, latest) +
       (latest.length ? '<p><a class="more" href="' + link(lang, 'blog') + '">' + esc(c.labels.allPosts) + ' →</a></p>' : '') + '</section>';
     var topics = topicsOf(lang);
@@ -229,7 +249,7 @@
     var byYear = {};
     list.forEach(function (p) { (byYear[p.date.slice(0, 4)] = byYear[p.date.slice(0, 4)] || []).push(p); });
     var years = Object.keys(byYear).sort().reverse();
-    return '<section class="page"><p class="label">' + esc(c.nav.blog) + '</p>' +
+    return '<section class="page"><p class="label">Playful Passage</p>' +
       '<h1>' + esc(c.blogTitle || c.nav.blog) + '</h1>' +
       (c.blogIntro ? '<div class="prose">' + md.render(c.blogIntro) + '</div>' : '') +
       '<input class="search" type="search" id="search" placeholder="' + esc(c.labels.search || 'Suche') + '">' +
@@ -240,12 +260,12 @@
 
   function post(lang, slug) {
     var c = t(lang);
-    var p = posts.filter(function (x) { return x.slug === slug && (!x.lang || x.lang === lang); })[0] ||
+    var p = postsFor(lang).filter(function (x) { return x.slug === slug; })[0] ||
             posts.filter(function (x) { return x.slug === slug; })[0];
     if (!p) return notFound(lang);
     document.title = p.title + ' · ' + site.name;
     return '<article class="page post">' +
-      '<p class="label"><a href="' + link(lang, 'blog') + '">← ' + esc(c.nav.blog) + '</a></p>' +
+      '<p class="label"><a href="' + link(lang, 'blog') + '">← ' + esc(c.blogTitle || c.nav.blog) + '</a></p>' +
       '<h1>' + esc(p.title) + '</h1>' +
       '<p class="post-meta">' + esc(fmtDate(p.date, lang)) +
       (p.tags && p.tags.length ? ' · ' + p.tags.map(esc).join(', ') : '') + '</p>' +
@@ -263,8 +283,19 @@
     document.title = p.title + ' · ' + site.name;
     return '<section class="page"><p class="label">' + esc(p.label || site.name) + '</p>' +
       '<h1>' + esc(p.heading || p.title) + '</h1>' +
-      '<div class="prose">' + md.render(p.body) + '</div></section>' +
+      '<div class="prose">' + md.render(p.body) + '</div>' + (p.guestbook ? guestbook(lang, p) : '') + '</section>' +
       (p.newsletter ? newsletterBlock(lang) : '');
+  }
+
+  function guestbook(lang, p) {
+    var L = t(lang).labels || {};
+    var list = (site.guestbook || []).filter(function (e) { return e && e.text; })
+      .sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; });
+    return '<p class="nl-go"><a class="btn" href="' + mailto(L.mailGuestbook) + '">' + esc(p.button || 'E-Mail') + ' →</a></p>' +
+      '<ul class="guestbook">' + list.map(function (e) {
+        return '<li><blockquote>' + md.inline(e.text) + '</blockquote><p class="gb-meta">— ' + esc(e.name || '') +
+          (e.date ? ', ' + esc(fmtDate(e.date, lang)) : '') + '</p></li>';
+      }).join('') + '</ul>' + (list.length < 2 ? '<p class="muted">' + esc(L.guestbookEmpty || '') + '</p>' : '');
   }
 
   function notFound(lang) {
