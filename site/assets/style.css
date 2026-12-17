@@ -128,30 +128,30 @@ h3 { font-weight: 500; font-size: 18px; margin: 32px 0 8px; }
 .ghost-signup { max-width: 440px; min-height: 58px; margin-top: 8px; }
 .hero .prose p { margin-bottom: .9em; }
 
-/* ============ Layout "magazine" – in the spirit of tim.blog ============
+/* ============ Layout "Minimal Steel Deluxe" – in the spirit of tim.blog ============
    big portrait hero, newsletter band, bold sans headlines, serif reading text.
-   Switch in the editor: Allgemein → theme = magazine                       */
-.theme-magazine {
+   Switch in the editor: Allgemein → theme = minimal-steel-deluxe                       */
+.theme-minimal-steel-deluxe {
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --accent: #8a2e2b;            /* the vest */
   --lake: #5d6f7e;              /* the water */
   --w: 1120px;
   font-family: var(--serif); font-weight: 400; font-size: 18px;
 }
-.theme-magazine .site-header { max-width: var(--w); padding: 22px 24px; border-bottom: 1px solid var(--line); }
-.theme-magazine .brand, .theme-magazine .nav a, .theme-magazine .lang a, .theme-magazine .label,
-.theme-magazine .btn, .theme-magazine .more, .theme-magazine .post-date, .theme-magazine .footer-meta, .theme-magazine .item-meta {
+.theme-minimal-steel-deluxe .site-header { max-width: var(--w); padding: 22px 24px; border-bottom: 1px solid var(--line); }
+.theme-minimal-steel-deluxe .brand, .theme-minimal-steel-deluxe .nav a, .theme-minimal-steel-deluxe .lang a, .theme-minimal-steel-deluxe .label,
+.theme-minimal-steel-deluxe .btn, .theme-minimal-steel-deluxe .more, .theme-minimal-steel-deluxe .post-date, .theme-minimal-steel-deluxe .footer-meta, .theme-minimal-steel-deluxe .item-meta {
   font-family: var(--font); text-transform: none; letter-spacing: 0;
 }
-.theme-magazine .brand { font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
-.theme-magazine .nav a { font-weight: 600; font-size: 15px; color: var(--fg); }
-.theme-magazine .nav a:hover, .theme-magazine .nav a.active { color: var(--accent); }
-.theme-magazine .label { font-weight: 700; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
-.theme-magazine h1, .theme-magazine h2, .theme-magazine h3 { font-family: var(--font); font-weight: 800; letter-spacing: -.025em; }
-.theme-magazine h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.02; margin-bottom: 24px; }
-.theme-magazine a { border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-.theme-magazine a:hover { border-color: var(--accent); }
-.theme-magazine .btn { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; border-radius: 4px; }
+.theme-minimal-steel-deluxe .brand { font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+.theme-minimal-steel-deluxe .nav a { font-weight: 600; font-size: 15px; color: var(--fg); }
+.theme-minimal-steel-deluxe .nav a:hover, .theme-minimal-steel-deluxe .nav a.active { color: var(--accent); }
+.theme-minimal-steel-deluxe .label { font-weight: 700; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.theme-minimal-steel-deluxe h1, .theme-minimal-steel-deluxe h2, .theme-minimal-steel-deluxe h3 { font-family: var(--font); font-weight: 800; letter-spacing: -.025em; }
+.theme-minimal-steel-deluxe h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.02; margin-bottom: 24px; }
+.theme-minimal-steel-deluxe a { border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.theme-minimal-steel-deluxe a:hover { border-color: var(--accent); }
+.theme-minimal-steel-deluxe .btn { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; border-radius: 4px; }
 
 .m-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; padding: 56px 0 64px; }
 .m-hero .lead { font-size: 19px; }
@@ -189,10 +189,10 @@ a.m-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .m-tags { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .m-tags a { border: 0; font-family: var(--font); font-weight: 600; }
 .m-tags span { color: var(--muted); font-weight: 400; }
-.theme-magazine .page { max-width: 720px; margin: 0 auto; }
-.theme-magazine .site-footer { max-width: var(--w); }
+.theme-minimal-steel-deluxe .page { max-width: 720px; margin: 0 auto; }
+.theme-minimal-steel-deluxe .site-footer { max-width: var(--w); }
 
-@media (prefers-color-scheme: dark) { .m-band { background: #000; } .theme-magazine { --accent: #d0716b; } }
+@media (prefers-color-scheme: dark) { .m-band { background: #000; } .theme-minimal-steel-deluxe { --accent: #d0716b; } }
 @media (max-width: 820px) {
   .m-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 28px; }
   .m-photo { order: -1; }

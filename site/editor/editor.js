@@ -16,7 +16,7 @@
     body: 'Text (Markdown)', inNav: 'Im Menü zeigen', sections: 'Abschnitte (Startseite)', id: 'Anker-ID', items: 'Einträge',
     meta: 'Zusatz rechts (z. B. Jahr)', text: 'Text', position: 'Position (top | bottom)', labels: 'UI-Texte', footer: 'Footer-Text',
     placeholder: 'Platzhalter', button: 'Button-Text', blogTitle: 'Blog-Überschrift', blogIntro: 'Blog-Einleitung (Markdown)',
-    latestCount: 'Anzahl neuester Beiträge', theme: 'Layout (minimal | magazine)', logo: 'Logo (Pfad oder URL, optional)', photoWide: 'Großes Foto (Layout magazine)', hello: 'Begrüßung (Layout magazine)', pitch: 'Kleingedrucktes unter dem Formular', topics: 'Themen-Überschrift', site: 'Ghost-Adresse', legacyAnchors: 'Alte Carrd-Anker → neue Route', value: 'Wert'
+    latestCount: 'Anzahl neuester Beiträge', theme: 'Layout (minimal-steel-deluxe | minimal)', logo: 'Logo (Pfad oder URL, optional)', photoWide: 'Großes Foto (Layout Minimal Steel Deluxe)', hello: 'Begrüßung (Layout Minimal Steel Deluxe)', pitch: 'Kleingedrucktes unter dem Formular', topics: 'Themen-Überschrift', site: 'Ghost-Adresse', legacyAnchors: 'Alte Carrd-Anker → neue Route', value: 'Wert'
   };
   var LONG = /^(intro|body|text|blogIntro|description|footer)$/;
 
