@@ -42,6 +42,8 @@
     return { lang: lang, parts: parts };
   }
 
+  // layout names: "minimal-steel-deluxe" (formerly "magazine") and "minimal"
+  function isDeluxe() { return site.theme === 'minimal-steel-deluxe' || site.theme === 'magazine'; }
   function t(lang) { return site.content[lang] || site.content[site.defaultLanguage]; }
   function link(lang, path) { return '#/' + lang + '/' + (path || ''); }
 
@@ -124,7 +126,7 @@
       s.async = true;
       s.setAttribute('data-site', el.getAttribute('data-site'));
       s.setAttribute('data-locale', el.getAttribute('data-locale'));
-      s.setAttribute('data-button-color', site.theme === 'magazine' ? (n.accentButtonColor || '#8A2E2B') : (n.buttonColor || '#222222'));
+      s.setAttribute('data-button-color', isDeluxe() ? (n.accentButtonColor || '#8A2E2B') : (n.buttonColor || '#222222'));
       s.setAttribute('data-button-text-color', n.buttonTextColor || '#FFFFFF');
       // if the script is blocked (ad blocker, strict embed), fall back to a plain link
       s.onerror = function () {
@@ -163,7 +165,7 @@
   }
 
   function home(lang) {
-    if (site.theme === 'magazine') return homeMagazine(lang);
+    if (isDeluxe()) return homeMagazine(lang);
     var c = t(lang);
     var latest = postsFor(lang).slice(0, c.latestCount || 5);
     var html = '<section class="hero">' +
@@ -188,7 +190,7 @@
     return html;
   }
 
-  /* ---- "magazine" layout: big portrait hero, newsletter band, cards, topics ---- */
+  /* ---- "Minimal Steel Deluxe" layout: big portrait hero, newsletter band, cards, topics ---- */
   function topicsOf(lang) {
     var count = {};
     postsFor(lang).forEach(function (p) { (p.tags || []).forEach(function (t) { count[t] = (count[t] || 0) + 1; }); });
@@ -282,7 +284,7 @@
     var r = parseRoute();
     if (!r) return;
     try { localStorage.setItem('lang', r.lang); } catch (e) {}
-    document.body.className = 'theme-' + (site.theme || 'minimal');
+    document.body.className = 'theme-' + (isDeluxe() ? 'minimal-steel-deluxe' : 'minimal');
     renderChrome(r.lang);
     var p = r.parts, html, key = '';
     if (!p.length) html = home(r.lang);
