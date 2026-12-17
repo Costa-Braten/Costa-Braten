@@ -1,0 +1,13 @@
+[
+  {
+    "slug": "hallo-welt",
+    "date": "2026-12-17",
+    "lang": "de",
+    "title": "Hallo, neue Seite",
+    "excerpt": "Beispielbeitrag – im Editor bearbeiten oder löschen.",
+    "tags": ["meta"],
+    "cover": "",
+    "draft": true,
+    "body": "Dies ist ein **Beispielbeitrag** (Entwurf, nicht öffentlich).\n\nIm Editor unter `/editor` kannst du ihn bearbeiten, veröffentlichen oder löschen.\n\n> Markdown funktioniert: *kursiv*, **fett**, [Links](https://danielstofft.com), Listen und Bilder.\n"
+  }
+]

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editor · Daniel Stofft</title>
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:300,400,500|jost:400,500,600&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="writer.css">
+</head>
+<body>
+  <header class="site-header">
+    <span class="brand">Editor</span>
+    <nav class="nav" id="tabs">
+      <a href="#" data-tab="site" class="active">Seite</a>
+      <a href="#" data-tab="posts">Beiträge</a>
+      <a href="#" data-tab="images">Bilder</a>
+      <a href="#" data-tab="raw">JSON</a>
+      <a href="#" data-tab="settings">Verbindung</a>
+    </nav>
+    <div class="lang"><a href="../" target="_blank">Seite ansehen ↗</a></div>
+  </header>
+
+  <main class="container wide">
+    <div id="status" class="status"></div>
+
+    <section id="login" class="panel" hidden>
+      <p class="label">Verbindung zu GitHub</p>
+      <h1>Anmelden</h1>
+      <div class="prose">
+        <p>Der Editor speichert Änderungen direkt als Commit in deinem GitHub-Repository. Die Seite wird danach automatisch neu veröffentlicht (dauert ca. 1 Minute).</p>
+        <p>Dafür brauchst du einmalig einen <strong>Fine-grained Personal Access Token</strong>:
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>
+          → Repository access: <em>Only select repositories</em> → dein Website-Repo → Permissions → <em>Contents: Read and write</em>.</p>
+        <p class="muted">Der Token wird nur in diesem Browser gespeichert (localStorage) und nirgends sonst hingeschickt außer an api.github.com.</p>
+      </div>
+      <form id="login-form" class="form">
+        <label>Owner <input name="owner" required placeholder="Costa-Braten"></label>
+        <label>Repository <input name="repo" required placeholder="Costa-Braten"></label>
+        <label>Branch <input name="branch" required placeholder="main"></label>
+        <label>Ordner der Seite im Repo <input name="dir" placeholder="site"></label>
+        <label>Token <input name="token" type="password" required autocomplete="off" placeholder="github_pat_…"></label>
+        <button class="btn" type="submit">Verbinden</button>
+        <button class="btn ghost" type="button" id="demo">Ohne GitHub ausprobieren (Demo, speichert nichts)</button>
+      </form>
+    </section>
+
+    <section id="editor" hidden>
+      <div class="toolbar">
+        <div id="lang-tabs" class="pill-tabs"></div>
+        <div class="spacer"></div>
+        <span id="dirty" class="muted"></span>
+        <button class="btn" id="save">Speichern & veröffentlichen</button>
+      </div>
+      <div id="panel-site" class="panel"></div>
+      <div id="panel-posts" class="panel" hidden></div>
+      <div id="panel-images" class="panel" hidden></div>
+      <div id="panel-raw" class="panel" hidden></div>
+      <div id="panel-settings" class="panel" hidden></div>
+    </section>
+  </main>
+
+  <script src="../assets/markdown.js"></script>
+  <script src="writer.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
