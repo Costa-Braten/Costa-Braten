@@ -522,6 +522,12 @@
       "showLatest": false
     }
   },
-  "guestbook": [],
+  "guestbook": [
+    {
+      "name": "Franz",
+      "date": "2026-12-17",
+      "text": "Griasde, an guadn Rutsch!"
+    }
+  ],
   "guestbookKey": "0440ec5e-d941-45f5-a1ce-126ff5f904de"
 }
