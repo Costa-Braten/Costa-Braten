@@ -281,3 +281,22 @@ body.bg-black { --bg: #000; --fg: #f2f0ea; --muted: #8e8c86; --soft: #4a4945; --
 .bg-black .site-footer, .bg-black .site-header { border: 0; }
 .bg-black .m-band .newsletter { border: 0; }
 .footer-meta a { border: 0; color: var(--muted); } .footer-meta a:hover { color: var(--fg); }
+
+/* inline Playful Passage sign-up */
+.nl-form { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
+.nl-form input { flex: 1 1 220px; min-width: 0; padding: 13px 16px; font: inherit; font-family: var(--font); font-size: 16px;
+  color: var(--fg); background: transparent; border: 1px solid var(--soft); border-radius: 4px; outline: none; }
+.nl-form input:focus { border-color: var(--fg); }
+.nl-form input::placeholder { color: var(--muted); }
+.nl-form .btn { padding: 13px 22px; font-size: 16px; text-transform: none; cursor: pointer; }
+.nl-form .btn:disabled { opacity: .6; }
+.nl-msg { flex-basis: 100%; margin: 6px 0 0; min-height: 1.2em; font-family: var(--font); font-size: 14px; color: var(--muted); }
+.nl-form.done .nl-msg { color: var(--fg); }
+.nl-side .pitch { margin-top: 4px; }
+.m-band .newsletter .nl-side { grid-column: 2; grid-row: 2 / 4; align-self: end; }
+.m-band .newsletter > p.nl-read { grid-column: 1; grid-row: 4; margin-top: 6px; }
+.m-band .newsletter .nl-read a { color: var(--fg); font-weight: 600; }
+@media (max-width: 820px) {
+  .m-band .newsletter .nl-side, .m-band .newsletter > p.nl-read { grid-column: 1; grid-row: auto; }
+  .m-band .newsletter .nl-side { margin-top: 14px; }
+}

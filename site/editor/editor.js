@@ -349,7 +349,7 @@
     status('Speichere …', false, true);
     jobs.reduce(function (pr, j) { return pr.then(j); }, Promise.resolve()).then(function () {
       state.dirty = { site: false, posts: false }; $('#dirty').textContent = '';
-      status(cfg.demo ? 'Demo-Modus: Änderungen wurden nicht gespeichert.' : 'Gespeichert ✓ – die Seite ist in ca. 1 Minute aktualisiert.');
+      status(cfg.demo ? 'Demo-Modus: Änderungen wurden nicht gespeichert.' : 'Gespeichert ✓ In etwa einer Minute online.');
     }).catch(function (e) {
       status('Fehler beim Speichern: ' + e.message + (/sha|match/i.test(e.message) ? ' (Datei wurde zwischenzeitlich geändert – Seite neu laden.)' : ''), true);
     });

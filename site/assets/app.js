@@ -124,25 +124,51 @@
   }
 
   function newsletterBlock(lang) {
-    var n = site.newsletter || {}, c = t(lang).newsletter;
+    var c = t(lang).newsletter;
     if (!c) return '';
-    var form = '';
-    if (n.provider === 'ghost' && c.site) {
-      form = '<div class="ghost-signup" data-site="' + esc(c.site) + '" data-locale="' + esc(lang) + '" data-button="' + esc(c.button || c.title || 'Newsletter') + '"></div>';
-    } else if (n.action) {
-      form = '<form class="signup" action="' + esc(n.action) + '" method="' + esc(n.method || 'post') + '" target="_blank">' +
-        '<input type="email" name="' + esc(n.emailField || 'email') + '" placeholder="' + esc(c.placeholder || 'email') + '" required aria-label="E-Mail">' +
-        '<button class="btn" type="submit">' + esc(c.button || 'OK') + '</button></form>';
-    }
+    var su = c.signup || {};
+    var form = su.url ? '<form class="nl-form" data-provider="' + esc(su.provider || '') + '" data-url="' + esc(su.url) + '" novalidate>' +
+      '<input type="email" name="email" required autocomplete="email" placeholder="' + esc(c.placeholder || 'E-Mail') + '" aria-label="' + esc(c.placeholder || 'E-Mail') + '">' +
+      '<button class="btn" type="submit">' + esc(c.button || 'OK') + '</button>' +
+      '<p class="nl-msg" aria-live="polite" data-ok="' + esc(c.ok || '✓') + '" data-error="' + esc(c.error || '×') + '"></p></form>' : '';
     return '<section class="newsletter">' +
       (c.label ? '<p class="label">' + esc(c.label) + '</p>' : '') +
       (c.title ? '<h2>' + esc(c.title) + '</h2>' : '') +
-      (c.text ? '<div class="prose">' + md.render(c.text) + '</div>' : '') + form +
-      (c.pitch ? '<p class="pitch">' + md.inline(c.pitch) + '</p>' : '') +
-      (c.buttonUrl ? '<p class="nl-go"><a class="btn" href="' + esc(c.buttonUrl) + '" target="_blank" rel="noopener">' + esc(c.button || c.title) + ' →</a></p>' : '') +
-      (c.link ? '<p><a class="more" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.linkLabel || c.link) + ' →</a></p>' : '') +
-      (c.archiveLabel && postsFor(lang).length ? '<p class="nl-archive"><a class="more" href="' + link(lang, 'blog') + '">' + esc(c.archiveLabel) + ' →</a></p>' : '') +
+      (c.text ? '<div class="prose">' + md.render(c.text) + '</div>' : '') +
+      '<div class="nl-side">' + form +
+      (c.pitch ? '<p class="pitch">' + md.inline(c.pitch) + '</p>' : '') + '</div>' +
+      (c.read && postsFor(lang).length ? '<p class="nl-read"><a class="more" href="' + link(lang, 'blog') + '">' + esc(c.read) + ' →</a></p>' : '') +
       '</section>';
+  }
+
+  // sign-up without leaving the page: Ghost members API (German), Substack (prefilled, new tab)
+  function bindSignups() {
+    document.querySelectorAll('.nl-form').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = f.querySelector('input'), msg = f.querySelector('.nl-msg'), btn = f.querySelector('button');
+        var email = input.value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { input.focus(); msg.textContent = msg.getAttribute('data-error'); return; }
+        var url = f.getAttribute('data-url').replace(/\/$/, '');
+        if (f.getAttribute('data-provider') === 'substack') {
+          window.open(url + '/subscribe?email=' + encodeURIComponent(email), '_blank', 'noopener');
+          return;
+        }
+        btn.disabled = true; msg.textContent = '…';
+        fetch(url + '/members/api/integrity-token/').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
+          .then(function (token) {
+            var body = { email: email, emailType: 'signup', labels: [] };
+            if (token) body.integrityToken = token;
+            return fetch(url + '/members/api/send-magic-link/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          })
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            f.classList.add('done'); msg.textContent = msg.getAttribute('data-ok'); input.value = '';
+          })
+          .catch(function () { msg.textContent = msg.getAttribute('data-error'); })
+          .then(function () { btn.disabled = false; });
+      });
+    });
   }
 
   // Ghost's official embeddable signup form (same as on the old carrd page)
@@ -341,6 +367,7 @@
     setActive(key);
     bindSearch(r.lang);
     mountSignups();
+    bindSignups();
     window.scrollTo(0, 0);
   }
 
