@@ -11,7 +11,7 @@
   "defaultLanguage": "de",
   "social": [
     { "label": "Playtipus Games", "url": "https://playtipus.games" },
-    { "label": "bwggrn.de", "url": "https://bwggrn.de" },
+    { "label": "Praxis Beweggründe", "url": "https://bwggrn.de" },
     { "label": "YouTube", "url": "https://www.youtube.com/@derspringende" },
     { "label": "Playful Passage", "url": "https://playfulpassage.substack.com" }
   ],
@@ -38,7 +38,7 @@
           "position": "top",
           "items": [
             { "title": "Playtipus Games", "meta": "spiele", "url": "https://playtipus.games", "text": "Ich gestalte Spiele." },
-            { "title": "bwggrn.de", "meta": "therapie & beratung", "url": "https://bwggrn.de", "text": "Systemische Psychotherapie (i.A.) und psychologische Beratung – online oder offline im Raum Rosenheim." },
+            { "title": "Praxis Beweggründe", "meta": "therapie & beratung", "url": "https://bwggrn.de", "text": "Systemische Psychotherapie (i.A.) und psychologische Beratung – online oder offline im Raum Rosenheim." },
             { "title": "derspringen.de", "meta": "podcasting", "url": "http://derspringen.de/", "text": "Ich experimentiere mit Podcasting." },
             { "title": "Improvisation", "meta": "theater", "url": "", "text": "Ich liebe es zu improvisieren." }
           ]
@@ -87,7 +87,7 @@
           "position": "top",
           "items": [
             { "title": "Playtipus Games", "meta": "games", "url": "https://playtipus.games", "text": "I design games." },
-            { "title": "bwggrn.de", "meta": "therapy & counseling", "url": "https://bwggrn.de", "text": "Systemic psychotherapy and psychological counseling – online and offline in Rosenheim." },
+            { "title": "Praxis Beweggründe", "meta": "therapy & counseling", "url": "https://bwggrn.de", "text": "Systemic psychotherapy and psychological counseling – online and offline in Rosenheim." },
             { "title": "derspringende", "meta": "podcasting", "url": "https://www.youtube.com/@derspringende", "text": "I experiment with podcasting." },
             { "title": "Improvisation", "meta": "theatre", "url": "", "text": "I love to improvise." }
           ]
@@ -136,7 +136,7 @@
           "position": "top",
           "items": [
             { "title": "Playtipus Games", "meta": "juegos", "url": "https://playtipus.games", "text": "Diseño juegos." },
-            { "title": "bwggrn.de", "meta": "terapia y coaching", "url": "https://bwggrn.de", "text": "Psicoterapia sistémica (en formación), asesoramiento psicológico y coaching, en línea o en persona en Rosenheim." },
+            { "title": "Praxis Beweggründe", "meta": "terapia y coaching", "url": "https://bwggrn.de", "text": "Psicoterapia sistémica (en formación), asesoramiento psicológico y coaching, en línea o en persona en Rosenheim." },
             { "title": "derspringende", "meta": "podcasting", "url": "https://www.youtube.com/@derspringende", "text": "Experimento con el podcasting." },
             { "title": "Improvisación", "meta": "teatro", "url": "", "text": "Me encanta improvisar." }
           ]
@@ -185,7 +185,7 @@
           "position": "top",
           "items": [
             { "title": "Playtipus Games", "meta": "jeux", "url": "https://playtipus.games", "text": "Je conçois des jeux." },
-            { "title": "bwggrn.de", "meta": "thérapie & coaching", "url": "https://bwggrn.de", "text": "Psychothérapie systémique (en formation), conseil psychologique et coaching, en ligne ou en présentiel à Rosenheim." },
+            { "title": "Praxis Beweggründe", "meta": "thérapie & coaching", "url": "https://bwggrn.de", "text": "Psychothérapie systémique (en formation), conseil psychologique et coaching, en ligne ou en présentiel à Rosenheim." },
             { "title": "derspringende", "meta": "podcasting", "url": "https://www.youtube.com/@derspringende", "text": "J'expérimente le podcasting." },
             { "title": "Improvisation", "meta": "théâtre", "url": "", "text": "J'adore improviser." }
           ]
