@@ -37,8 +37,7 @@ Danach kannst du die Übersetzung in der jeweiligen Sprache noch von Hand verbes
 
 Bilder reinziehen oder einfügen, sie werden nach `assets/uploads/` hochgeladen. ⌘B fett, ⌘I kursiv, ⌘K Link, ⌘P Vorschau.
 
-Gästebuch: Einträge kommen per Mail (FormSubmit) an hello@danielstofft.com. Beim allerersten Eintrag schickt FormSubmit
-eine Bestätigungsmail, die einmal bestätigt werden muss. Veröffentlichen: im Editor unter „Gästebuch“ als
+Gästebuch: Einträge kommen per Mail (Web3Forms, Schlüssel in `site.json` → `guestbookKey`) an hello@danielstofft.com. Veröffentlichen: im Editor unter „Gästebuch“ als
 `## Name · 2026-12-24` mit dem Text darunter eintragen und speichern.
 
 Neue Playful-Passage-Ausgaben aus Ghost erscheinen automatisch (täglich und bei jeder Änderung).
