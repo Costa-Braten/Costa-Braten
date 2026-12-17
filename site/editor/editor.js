@@ -310,21 +310,71 @@
     var y = Math.max(0, Math.min(im.height - h, ph.y * im.height - h / 2));
     return { x: x, y: y, w: w, h: h };
   }
+  // free-drawn mask: points in frame coordinates (0..1), only the inside stays visible, soft edge
+  function phPath(c, pts, W, H) {
+    c.beginPath();
+    var n = pts.length, m = function (a, b) { return [(a[0] + b[0]) / 2 * W, (a[1] + b[1]) / 2 * H]; };
+    var s0 = m(pts[n - 1], pts[0]); c.moveTo(s0[0], s0[1]);
+    for (var i = 0; i < n; i++) { var q = m(pts[i], pts[(i + 1) % n]); c.quadraticCurveTo(pts[i][0] * W, pts[i][1] * H, q[0], q[1]); }
+    c.closePath();
+  }
   function phDraw(target, W, H) {
     if (!ph.img) return;
     var c = target || cx, r = phRect();
     W = W || cv.width; H = H || cv.height;
     c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
-    c.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, 0, W, H);
+    if (ph.mask && !ph.drawing) {
+      var off = document.createElement('canvas'); off.width = W; off.height = H;
+      var o = off.getContext('2d'); o.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, 0, W, H);
+      var mk = document.createElement('canvas'); mk.width = W; mk.height = H;
+      var mc = mk.getContext('2d'); mc.filter = 'blur(' + Math.round(W * ph.soft) + 'px)'; mc.fillStyle = '#fff';
+      phPath(mc, ph.mask, W, H); mc.fill();
+      o.globalCompositeOperation = 'destination-in'; o.drawImage(mk, 0, 0);
+      c.drawImage(off, 0, 0);
+    } else {
+      c.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, 0, W, H);
+    }
+    if (ph.drawing && ph.pts.length > 1 && !target) {   // live line while drawing
+      c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(0, 0, W, H);
+      c.beginPath(); c.moveTo(ph.pts[0][0] * W, ph.pts[0][1] * H);
+      ph.pts.forEach(function (q) { c.lineTo(q[0] * W, q[1] * H); });
+      c.strokeStyle = '#fff'; c.lineWidth = 3; c.lineJoin = 'round'; c.setLineDash([]); c.stroke();
+    }
   }
+  function phMode(on) {
+    ph.draw = on; cv.classList.toggle('drawing', on);
+    $('#ph-shape').classList.toggle('on', on);
+    $('#ph-shape').textContent = on ? 'Jetzt zeichnen …' : 'Form zeichnen';
+  }
+  ph.soft = 0.012; ph.mask = null; ph.pts = [];
   function phOpen() {
     var m = ta.value.match(/^\s*!\[[^\]]*\]\(([^)\s]+)\)/);
     var path = m ? m[1] : (site.photoWide || site.photo);
     $('#photobox').hidden = false;
+    ph.mask = null; $('#ph-clear').hidden = true; phMode(false);
     $('#ph-cut').disabled = false; $('#ph-cut').textContent = 'Hintergrund entfernen';
     if (path) phLoad(localImages[path] || '../' + path);
   }
   var drag = null;
+  function phPt(e) { var b = cv.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)), Math.max(0, Math.min(1, (e.clientY - b.top) / b.height))]; }
+  cv.addEventListener('pointerdown', function (e) {
+    if (!ph.img || !ph.draw) return;
+    e.stopImmediatePropagation(); ph.drawing = true; ph.pts = [phPt(e)]; cv.setPointerCapture(e.pointerId); phDraw();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!ph.drawing) return;
+    e.stopImmediatePropagation();
+    var q = phPt(e), l = ph.pts[ph.pts.length - 1];
+    if (Math.hypot(q[0] - l[0], q[1] - l[1]) > 0.006) { ph.pts.push(q); phDraw(); }
+  });
+  cv.addEventListener('pointerup', function (e) {
+    if (!ph.drawing) return;
+    e.stopImmediatePropagation(); ph.drawing = false;
+    // thin out the points so the curve stays smooth
+    var pts = ph.pts.filter(function (q, i) { return i % 3 === 0; });
+    if (pts.length > 4) { ph.mask = pts; $('#ph-clear').hidden = false; }
+    phMode(false); phDraw();
+  });
   cv.addEventListener('pointerdown', function (e) { if (!ph.img) return; drag = { x: e.clientX, y: e.clientY, px: ph.x, py: ph.y }; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', function (e) {
     if (!drag) return;
@@ -359,6 +409,9 @@
       })
       .catch(function (e) { b.disabled = false; b.textContent = 'Hintergrund entfernen'; status('Ging nicht: ' + e.message); });
   });
+  $('#ph-shape').addEventListener('click', function () { phMode(!ph.draw); });
+  $('#ph-clear').addEventListener('click', function () { ph.mask = null; this.hidden = true; phDraw(); });
+  $('#ph-soft').addEventListener('input', function () { ph.soft = +this.value; phDraw(); });
   $('#ph-cancel').addEventListener('click', function () { $('#photobox').hidden = true; });
   $('#ph-ok').addEventListener('click', function () {
     if (!ph.img) return;
