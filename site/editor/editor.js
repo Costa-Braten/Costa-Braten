@@ -161,12 +161,11 @@
         status(e.status === 409 ? 'Inzwischen anders geändert. Seite neu laden.' : e.status === 401 ? 'Token ungültig. Abmelden und neu anmelden.' : 'Fehler: ' + e.message);
       });
   }
-  function upload(f) {
-    var name = Date.now().toString(36) + '-' + f.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-');
+  function store(blob, fname) {
+    var name = Date.now().toString(36) + '-' + fname.toLowerCase().replace(/[^a-z0-9.]+/g, '-');
     var path = 'assets/uploads/' + name;
-    localImages[path] = URL.createObjectURL(f);
-    insert('![](' + path + ')');
-    if (demo) { status('Demo: Bild nicht hochgeladen'); return; }
+    localImages[path] = URL.createObjectURL(blob);
+    if (demo) { status('Demo: Bild nicht hochgeladen'); return path; }
     status('Bild wird hochgeladen …');
     var rd = new FileReader();
     rd.onload = function () {
@@ -174,8 +173,10 @@
         .then(function () { status('Bild hochgeladen. Jetzt noch speichern.'); })
         .catch(function (e) { status('Bild-Fehler: ' + e.message); });
     };
-    rd.readAsDataURL(f);
+    rd.readAsDataURL(blob);
+    return path;
   }
+  function upload(f) { insert('![](' + store(f, f.name) + ')'); }
 
   /* ---------- writer ---------- */
   var ta = $('#text'), view = $('#view');
@@ -192,6 +193,7 @@
     var d = DOCS[cur.doc];
     ta.value = d.get(cur.lang);
     $('#langs').hidden = !!d.shared;
+    $('#photo').hidden = cur.doc !== 'start';
     document.querySelectorAll('#langs button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === cur.lang); });
     $('#doc').value = cur.doc;
     $('#dochint').textContent = d.hint;
@@ -200,8 +202,11 @@
     grow(); count();
   }
   function render() {
-    var src = ta.value.replace(/\]\((assets\/[^)\s]+)\)/g, function (m, p) { return '](' + (localImages[p] || '../' + p) + ')'; });
-    view.innerHTML = window.Markdown.render(src);
+    view.innerHTML = window.Markdown.render(ta.value);
+    view.querySelectorAll('img').forEach(function (im) {
+      var src = im.getAttribute('src') || '';
+      if (/^assets\//.test(src)) im.src = localImages[src] || '../' + src;
+    });
   }
   function togglePreview() {
     var on = view.hidden;
@@ -259,7 +264,7 @@
 
   document.addEventListener('keydown', function (e) {
     var mod = e.metaKey || e.ctrlKey;
-    if (e.key === 'Escape') { $('#helpbox').hidden = true; if (!view.hidden) togglePreview(); return; }
+    if (e.key === 'Escape') { $('#helpbox').hidden = true; $('#photobox').hidden = true; if (!view.hidden) togglePreview(); return; }
     if (!mod || $('#app').hidden) return;
     var k = e.key.toLowerCase();
     if (k === 's') { e.preventDefault(); save(); }
@@ -289,6 +294,86 @@
   window.addEventListener('beforeunload', function (e) {
     if (site && JSON.stringify(site, null, 2) + '\n' !== saved && !demo) { e.preventDefault(); e.returnValue = ''; }
   });
+
+  /* ---------- photo: crop, zoom, cut out the background ---------- */
+  var ph = { img: null, zoom: 1, x: 0.5, y: 0.5, W: 1500, H: 1000 };
+  var cv = $('#ph-canvas'), cx = cv.getContext('2d');
+  function phLoad(src) {
+    var im = new Image();
+    im.onload = function () { ph.img = im; ph.zoom = 1; ph.x = 0.5; ph.y = 0.5; $('#ph-zoom').value = 1; phDraw(); };
+    im.src = src;
+  }
+  function phRect() {           // source rectangle that fills the 3:2 frame
+    var im = ph.img, ar = ph.W / ph.H;
+    var w = Math.min(im.width, im.height * ar) / ph.zoom, h = w / ar;
+    var x = Math.max(0, Math.min(im.width - w, ph.x * im.width - w / 2));
+    var y = Math.max(0, Math.min(im.height - h, ph.y * im.height - h / 2));
+    return { x: x, y: y, w: w, h: h };
+  }
+  function phDraw(target, W, H) {
+    if (!ph.img) return;
+    var c = target || cx, r = phRect();
+    W = W || cv.width; H = H || cv.height;
+    c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+    c.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, 0, W, H);
+  }
+  function phOpen() {
+    var m = ta.value.match(/^\s*!\[[^\]]*\]\(([^)\s]+)\)/);
+    var path = m ? m[1] : (site.photoWide || site.photo);
+    $('#photobox').hidden = false;
+    $('#ph-cut').disabled = false; $('#ph-cut').textContent = 'Hintergrund entfernen';
+    if (path) phLoad(localImages[path] || '../' + path);
+  }
+  var drag = null;
+  cv.addEventListener('pointerdown', function (e) { if (!ph.img) return; drag = { x: e.clientX, y: e.clientY, px: ph.x, py: ph.y }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var r = phRect(), k = r.w / cv.getBoundingClientRect().width;
+    ph.x = drag.px - (e.clientX - drag.x) * k / ph.img.width;
+    ph.y = drag.py - (e.clientY - drag.y) * k / ph.img.height;
+    var c = phRect(); ph.x = (c.x + c.w / 2) / ph.img.width; ph.y = (c.y + c.h / 2) / ph.img.height;   // keep inside
+    phDraw();
+  });
+  cv.addEventListener('pointerup', function () { drag = null; });
+  cv.addEventListener('wheel', function (e) {
+    e.preventDefault(); ph.zoom = Math.max(1, Math.min(4, ph.zoom * (e.deltaY < 0 ? 1.06 : 0.94))); $('#ph-zoom').value = ph.zoom; phDraw();
+  }, { passive: false });
+  $('#ph-zoom').addEventListener('input', function () { ph.zoom = +this.value; phDraw(); });
+  $('#ph-file').addEventListener('change', function () { var f = this.files[0]; if (f) phLoad(URL.createObjectURL(f)); this.value = ''; });
+  $('#ph-cut').addEventListener('click', function () {
+    if (!ph.img) return;
+    var b = this; b.disabled = true; b.textContent = 'Einen Moment …';
+    var c = document.createElement('canvas'); c.width = ph.img.width; c.height = ph.img.height;
+    c.getContext('2d').drawImage(ph.img, 0, 0);
+    var keep = { zoom: ph.zoom, x: ph.x, y: ph.y };
+    new Promise(function (res) { c.toBlob(res, 'image/png'); })
+      .then(function (blob) {
+        return import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm').then(function (m) {
+          return m.removeBackground(blob, { progress: function (k, cur, total) { if (total) b.textContent = 'Lade … ' + Math.round(cur / total * 100) + ' %'; } });
+        });
+      })
+      .then(function (out) {
+        var im = new Image();
+        im.onload = function () { ph.img = im; ph.zoom = keep.zoom; ph.x = keep.x; ph.y = keep.y; phDraw(); b.textContent = 'Hintergrund ist weg'; };
+        im.src = URL.createObjectURL(out);
+      })
+      .catch(function (e) { b.disabled = false; b.textContent = 'Hintergrund entfernen'; status('Ging nicht: ' + e.message); });
+  });
+  $('#ph-cancel').addEventListener('click', function () { $('#photobox').hidden = true; });
+  $('#ph-ok').addEventListener('click', function () {
+    if (!ph.img) return;
+    var c = document.createElement('canvas'); c.width = ph.W; c.height = ph.H;
+    phDraw(c.getContext('2d'), ph.W, ph.H);
+    c.toBlob(function (blob) {
+      var path = store(blob, 'foto.jpg');
+      var v = ta.value.replace(/^\s*!\[[^\]]*\]\([^)\s]+\)\s*\n*/, '');
+      ta.value = '![](' + path + ')\n\n' + v;
+      ta.dispatchEvent(new Event('input'));
+      $('#photobox').hidden = true;
+      if (!view.hidden) render();
+    }, 'image/jpeg', 0.88);
+  });
+  $('#photo').addEventListener('click', phOpen);
 
   /* ---------- start ---------- */
   function start() {
