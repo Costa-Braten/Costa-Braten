@@ -4,61 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Editor · Daniel Stofft</title>
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:300,400,500|jost:400,500,600&display=swap">
-  <link rel="stylesheet" href="../assets/style.css">
+  <title>Editor</title>
   <link rel="stylesheet" href="editor.css">
-  <link rel="stylesheet" href="writer.css">
 </head>
 <body>
-  <header class="site-header">
-    <span class="brand">Editor</span>
-    <nav class="nav" id="tabs">
-      <a href="#" data-tab="site" class="active">Seite</a>
-      <a href="#" data-tab="posts">Beiträge</a>
-      <a href="#" data-tab="images">Bilder</a>
-      <a href="#" data-tab="raw">JSON</a>
-      <a href="#" data-tab="settings">Verbindung</a>
-    </nav>
-    <div class="lang"><a href="../" target="_blank">Seite ↗</a></div>
-  </header>
+  <!-- login -->
+  <form id="login" class="login" hidden>
+    <input name="token" type="password" required autocomplete="off" placeholder="Token" aria-label="Token">
+    <button type="submit">Los</button>
+    <p><a href="https://github.com/settings/personal-access-tokens/new?name=Website-Editor-danielstofft&amp;target_name=Costa-Braten&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Token holen ↗</a>
+      <button type="button" class="quiet" id="demo">Demo</button></p>
+  </form>
 
-  <main class="container wide">
-    <div id="status" class="status"></div>
+  <!-- writer -->
+  <div id="app" hidden>
+    <header class="bar">
+      <select id="doc" aria-label="Dokument"></select>
+      <nav id="langs" class="langs"></nav>
+      <span class="grow"></span>
+      <button type="button" id="preview" title="Vorschau (⌘P)">Vorschau</button>
+      <button type="button" id="help" title="Hilfe">?</button>
+      <button type="button" id="save" title="Speichern (⌘S)">Speichern</button>
+    </header>
+    <main class="stage">
+      <textarea id="text" spellcheck="true" autocapitalize="sentences"></textarea>
+      <article id="view" class="view" hidden></article>
+    </main>
+    <footer class="foot"><span id="count"></span><span id="status"></span></footer>
+    <div id="drop" class="drop" hidden>Bild ablegen</div>
+  </div>
 
-    <section id="login" class="panel login" hidden>
-      <h1>Editor</h1>
-      <form id="login-form" class="form">
-        <input name="token" type="password" required autocomplete="off" placeholder="Token" aria-label="Token">
-        <button class="btn" type="submit">Los</button>
-        <p class="login-links"><a href="https://github.com/settings/personal-access-tokens/new?name=Website-Editor-danielstofft&amp;target_name=Costa-Braten&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Token holen ↗</a>
-          <button class="linkish" type="button" id="demo">Demo</button></p>
-        <details class="login-more"><summary>Mehr</summary>
-          <label>Owner <input name="owner" required></label>
-          <label>Repository <input name="repo" required></label>
-          <label>Branch <input name="branch" required></label>
-          <label>Ordner <input name="dir"></label>
-        </details>
-      </form>
-    </section>
-
-    <section id="editor" hidden>
-      <div class="toolbar">
-        <div id="lang-tabs" class="pill-tabs"></div>
-        <div class="spacer"></div>
-        <span id="dirty" class="muted"></span>
-        <button class="btn" id="save">Speichern</button>
-      </div>
-      <div id="panel-site" class="panel"></div>
-      <div id="panel-posts" class="panel" hidden></div>
-      <div id="panel-images" class="panel" hidden></div>
-      <div id="panel-raw" class="panel" hidden></div>
-      <div id="panel-settings" class="panel" hidden></div>
-    </section>
-  </main>
+  <!-- help -->
+  <div id="helpbox" class="helpbox" hidden>
+    <div class="helpcard">
+      <pre># Überschrift
+**fett**   *kursiv*
+[Linktext](https://…)
+![](bild.jpg)   Bild: reinziehen oder einfügen
+> Zitat
+- Liste</pre>
+      <pre>⌘S speichern   ⌘P Vorschau
+⌘B fett   ⌘I kursiv   ⌘K Link</pre>
+      <p class="hint" id="dochint"></p>
+      <p class="hint">Schreib auf Deutsch. Beim Speichern werden die anderen Sprachen automatisch übersetzt.</p>
+      <p><a href="../" target="_blank" rel="noopener">Seite ansehen ↗</a> <button type="button" class="quiet" id="logout">Abmelden</button></p>
+    </div>
+  </div>
 
   <script src="../assets/markdown.js"></script>
-  <script src="writer.js"></script>
   <script src="editor.js"></script>
 </body>
 </html>
