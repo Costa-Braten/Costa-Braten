@@ -357,16 +357,18 @@
       if (!f.author.value.trim()) { f.author.focus(); return; }
       var btns = f.querySelectorAll('button'); btns.forEach(function (b) { b.disabled = true; });
       msg.textContent = '…';
+      // FormSubmit often needs a minute to answer: thank the visitor right away unless it fails fast
+      var failed = false, thanked = false;
+      var thank = function () { if (failed || thanked) return; thanked = true; f.hidden = true; document.querySelector('.gb-thanks').hidden = false; };
       fetch('https://formsubmit.co/ajax/' + f.getAttribute('data-to'), {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ _subject: 'Gästebuch: ' + f.author.value.trim(), _template: 'box', _captcha: 'false',
           name: f.author.value.trim(), message: ta.value.trim(), seite: location.href })
-      }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (j) {
-          if (j && String(j.success) === 'false') throw new Error(j.message);
-          f.hidden = true; document.querySelector('.gb-thanks').hidden = false;
-        })
-        .catch(function () { msg.textContent = msg.getAttribute('data-error'); btns.forEach(function (b) { b.disabled = false; }); });
+      }).then(thank, function () {
+        if (thanked) return;
+        failed = true; msg.textContent = msg.getAttribute('data-error'); btns.forEach(function (b) { b.disabled = false; });
+      });
+      setTimeout(thank, 2500);
     });
   }
 
