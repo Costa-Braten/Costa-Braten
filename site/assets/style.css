@@ -300,3 +300,13 @@ body.bg-black { --bg: #000; --fg: #f2f0ea; --muted: #8e8c86; --soft: #4a4945; --
   .m-band .newsletter .nl-side, .m-band .newsletter > p.nl-read { grid-column: 1; grid-row: auto; }
   .m-band .newsletter .nl-side { margin-top: 14px; }
 }
+
+/* archive: titles + three keywords */
+.archive { padding-top: 24px; }
+.archive-list { list-style: none; padding: 0; margin: 0; }
+.archive-list li { border: 0; }
+.archive-list a { display: block; padding: 18px 0; border: 0; }
+.archive-list .post-title { display: block; font-size: 21px; line-height: 1.35; }
+.archive-list .kw { display: block; margin-top: 6px; font-family: var(--font); font-size: 14px; color: var(--muted); }
+.archive-list a:hover .post-title { color: var(--accent); }
+.nl-form { max-width: 440px; }

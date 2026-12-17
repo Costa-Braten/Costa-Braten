@@ -123,7 +123,7 @@
     });
   }
 
-  function newsletterBlock(lang) {
+  function newsletterBlock(lang, noRead) {
     var c = t(lang).newsletter;
     if (!c) return '';
     var su = c.signup || {};
@@ -137,7 +137,7 @@
       (c.text ? '<div class="prose">' + md.render(c.text) + '</div>' : '') +
       '<div class="nl-side">' + form +
       (c.pitch ? '<p class="pitch">' + md.inline(c.pitch) + '</p>' : '') + '</div>' +
-      (c.read && postsFor(lang).length ? '<p class="nl-read"><a class="more" href="' + link(lang, 'blog') + '">' + esc(c.read) + ' →</a></p>' : '') +
+      (c.read && !noRead && postsFor(lang).length ? '<p class="nl-read"><a class="more" href="' + link(lang, 'blog') + '">' + esc(c.read) + ' →</a></p>' : '') +
       '</section>';
   }
 
@@ -279,19 +279,19 @@
     return html;
   }
 
+  // archive: just titles with three keywords each
+  function keywordsOf(p, lang) {
+    var k = (site.keywords || {})[p.slug];
+    return (k && (k[lang] || k.en || k.de)) || (p.keywords || '');
+  }
   function blog(lang) {
     var c = t(lang);
-    var list = postsFor(lang);
-    var byYear = {};
-    list.forEach(function (p) { (byYear[p.date.slice(0, 4)] = byYear[p.date.slice(0, 4)] || []).push(p); });
-    var years = Object.keys(byYear).sort().reverse();
-    return '<section class="page"><p class="label">Playful Passage</p>' +
-      '<h1>' + esc(c.blogTitle || c.nav.blog) + '</h1>' +
-      (c.blogIntro ? '<div class="prose">' + md.render(c.blogIntro) + '</div>' : '') +
-      '<input class="search" type="search" id="search" placeholder="' + esc(c.labels.search || 'Suche') + '">' +
-      '<div id="post-index">' + (years.length ? years.map(function (y) {
-        return '<h3 class="year">' + y + '</h3>' + postList(lang, byYear[y]);
-      }).join('') : postList(lang, [])) + '</div></section>' + newsletterBlock(lang);
+    document.title = (c.blogTitle || 'Playful Passage') + ' · ' + site.name;
+    return '<section class="page archive"><ul class="archive-list">' + postsFor(lang).map(function (p) {
+      var k = keywordsOf(p, lang);
+      return '<li><a href="' + link(lang, 'blog/' + p.slug) + '"><span class="post-title">' + esc(p.title) + '</span>' +
+        (k ? '<span class="kw">' + esc(k) + '</span>' : '') + '</a></li>';
+    }).join('') + '</ul></section>' + (isDeluxe() ? '<div class="m-band">' + newsletterBlock(lang, true) + '</div>' : newsletterBlock(lang, true));
   }
 
   function post(lang, slug) {
@@ -309,7 +309,7 @@
       '<div class="prose">' + (p.html ? p.html : md.render(p.body)) + '</div>' +
       (p.source ? '<p class="post-source">' + esc(c.labels.original || 'Original') + ': <a href="' + esc(p.source) +
         '" target="_blank" rel="noopener">' + esc(p.source.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></p>' : '') +
-      '</article>' + newsletterBlock(lang);
+      '</article>' + (isDeluxe() ? '<div class="m-band">' + newsletterBlock(lang, true) + '</div>' : newsletterBlock(lang, true));
   }
 
   function page(lang, slug) {
