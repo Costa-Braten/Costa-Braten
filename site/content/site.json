@@ -30,7 +30,6 @@
   "defaultLanguage": "de",
   "social": [],
   "newsletter": {
-    "provider": "ghost",
     "buttonColor": "#222222",
     "buttonTextColor": "#FFFFFF"
   },
@@ -86,11 +85,16 @@
         "label": "",
         "title": "Playful Passage",
         "text": "Ich teile hier, woran ich gerade arbeite und was mich bewegt, von neuen Spielprototypen bis zu Erkenntnissen aus der Therapie. Wenn dich das neugierig macht, begleite mich ein Stück.",
-        "site": "",
         "pitch": "Kostenlos und unregelmäßig.",
-        "button": "Zur Playful Passage",
-        "buttonUrl": "https://www.playtipus.games/tag/playful-passage/",
-        "archiveLabel": "Bisherige Ausgaben"
+        "button": "Abonnieren",
+        "read": "Lesen",
+        "placeholder": "E-Mail",
+        "ok": "Fast geschafft. Schau in dein Postfach.",
+        "error": "Hat nicht geklappt. Nochmal?",
+        "signup": {
+          "provider": "ghost",
+          "url": "https://www.playtipus.games"
+        }
       },
       "pages": [
         {
@@ -195,11 +199,16 @@
         "label": "",
         "title": "Playful Passage",
         "text": "Here I share what I'm working on and what moves me, from new game prototypes to insights from therapy. If that sparks your curiosity, come along for a while.",
-        "site": "",
         "pitch": "Free and occasional.",
-        "button": "Go to Playful Passage",
-        "buttonUrl": "https://playfulpassage.substack.com",
-        "archiveLabel": "Past issues"
+        "button": "Subscribe",
+        "read": "Read",
+        "placeholder": "Email",
+        "ok": "Almost there. Check your inbox.",
+        "error": "That didn't work. Try again?",
+        "signup": {
+          "provider": "substack",
+          "url": "https://playfulpassage.substack.com"
+        }
       },
       "pages": [
         {
@@ -304,11 +313,16 @@
         "label": "",
         "title": "Playful Passage",
         "text": "Aquí comparto en qué estoy trabajando y lo que me mueve, desde nuevos prototipos de juegos hasta aprendizajes de la terapia. Si te da curiosidad, acompáñame un trecho.",
-        "site": "",
         "pitch": "Gratis y de vez en cuando.",
-        "button": "Ir a Playful Passage",
-        "buttonUrl": "https://playfulpassage.substack.com",
-        "archiveLabel": "Ediciones anteriores"
+        "button": "Suscribirme",
+        "read": "Leer",
+        "placeholder": "Correo",
+        "ok": "Casi listo. Revisa tu correo.",
+        "error": "No funcionó. ¿Otra vez?",
+        "signup": {
+          "provider": "substack",
+          "url": "https://playfulpassage.substack.com"
+        }
       },
       "pages": [
         {
@@ -413,11 +427,16 @@
         "label": "",
         "title": "Playful Passage",
         "text": "Ici, je partage ce sur quoi je travaille et ce qui me touche, des nouveaux prototypes de jeux aux enseignements de la thérapie. Si cela t’intrigue, accompagne-moi un bout de chemin.",
-        "site": "",
         "pitch": "Gratuit et irrégulier.",
-        "button": "Aller à Playful Passage",
-        "buttonUrl": "https://playfulpassage.substack.com",
-        "archiveLabel": "Numéros précédents"
+        "button": "S’abonner",
+        "read": "Lire",
+        "placeholder": "E-mail",
+        "ok": "Presque fini. Regarde ta boîte mail.",
+        "error": "Ça n’a pas marché. Encore ?",
+        "signup": {
+          "provider": "substack",
+          "url": "https://playfulpassage.substack.com"
+        }
       },
       "pages": [
         {

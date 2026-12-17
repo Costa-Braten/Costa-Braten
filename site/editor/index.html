@@ -20,30 +20,25 @@
       <a href="#" data-tab="raw">JSON</a>
       <a href="#" data-tab="settings">Verbindung</a>
     </nav>
-    <div class="lang"><a href="../" target="_blank">Seite ansehen ↗</a></div>
+    <div class="lang"><a href="../" target="_blank">Seite ↗</a></div>
   </header>
 
   <main class="container wide">
     <div id="status" class="status"></div>
 
-    <section id="login" class="panel" hidden>
-      <p class="label">Verbindung zu GitHub</p>
-      <h1>Anmelden</h1>
-      <div class="prose">
-        <p>Der Editor speichert Änderungen direkt als Commit in deinem GitHub-Repository. Die Seite wird danach automatisch neu veröffentlicht (dauert ca. 1 Minute).</p>
-        <p>Dafür brauchst du einmalig einen <strong>Fine-grained Personal Access Token</strong>:
-          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>
-          → Repository access: <em>Only select repositories</em> → dein Website-Repo → Permissions → <em>Contents: Read and write</em>.</p>
-        <p class="muted">Der Token wird nur in diesem Browser gespeichert (localStorage) und nirgends sonst hingeschickt außer an api.github.com.</p>
-      </div>
+    <section id="login" class="panel login" hidden>
+      <h1>Editor</h1>
       <form id="login-form" class="form">
-        <label>Owner <input name="owner" required placeholder="Costa-Braten"></label>
-        <label>Repository <input name="repo" required placeholder="Costa-Braten"></label>
-        <label>Branch <input name="branch" required placeholder="main"></label>
-        <label>Ordner der Seite im Repo <input name="dir" placeholder="site"></label>
-        <label>Token <input name="token" type="password" required autocomplete="off" placeholder="github_pat_…"></label>
-        <button class="btn" type="submit">Verbinden</button>
-        <button class="btn ghost" type="button" id="demo">Ohne GitHub ausprobieren (Demo, speichert nichts)</button>
+        <input name="token" type="password" required autocomplete="off" placeholder="Token" aria-label="Token">
+        <button class="btn" type="submit">Los</button>
+        <p class="login-links"><a href="https://github.com/settings/personal-access-tokens/new?name=Website-Editor-danielstofft&amp;target_name=Costa-Braten&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Token holen ↗</a>
+          <button class="linkish" type="button" id="demo">Demo</button></p>
+        <details class="login-more"><summary>Mehr</summary>
+          <label>Owner <input name="owner" required></label>
+          <label>Repository <input name="repo" required></label>
+          <label>Branch <input name="branch" required></label>
+          <label>Ordner <input name="dir"></label>
+        </details>
       </form>
     </section>
 
@@ -52,7 +47,7 @@
         <div id="lang-tabs" class="pill-tabs"></div>
         <div class="spacer"></div>
         <span id="dirty" class="muted"></span>
-        <button class="btn" id="save">Speichern & veröffentlichen</button>
+        <button class="btn" id="save">Speichern</button>
       </div>
       <div id="panel-site" class="panel"></div>
       <div id="panel-posts" class="panel" hidden></div>
