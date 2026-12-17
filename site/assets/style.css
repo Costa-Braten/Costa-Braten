@@ -343,3 +343,7 @@ body.bg-black { --bg: #000; --fg: #f2f0ea; --muted: #8e8c86; --soft: #4a4945; --
 .home-gb .gb-write { margin-top: 18px; }
 .home-gb .guestbook { margin-top: 40px; }
 .site-footer .footer-links:empty { display: none; }
+/* guestbook page: entries first, writing line at the bottom */
+.page .guestbook { margin: 36px 0 48px; }
+.page .guestbook + .gb-write { margin-top: 0; padding-top: 8px; }
+.gb-browse { margin-top: 26px; } .gb-browse a { color: var(--fg); font-weight: 600; }

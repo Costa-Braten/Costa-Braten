@@ -258,7 +258,7 @@
       '</section>';
     html += '<div class="m-band">' + newsletterBlock(lang) + '</div>';
     var gbp = (c.pages || []).filter(function (x) { return x.guestbook; })[0];
-    if (gbp) html += '<section class="home-gb"><h2>' + esc(gbp.heading || gbp.title) + '</h2>' + guestbook(lang, gbp) + '</section>';
+    if (gbp) html += '<section class="home-gb"><h2>' + esc(gbp.heading || gbp.title) + '</h2>' + guestbook(lang, gbp, true) + '</section>';
     (c.sections || []).forEach(function (s) {
       if (s.hidden) return;
       html += '<section class="m-cards" id="' + esc(s.id || '') + '"><p class="label">' + esc(s.title) + '</p>' +
@@ -318,11 +318,16 @@
       (p.newsletter ? newsletterBlock(lang) : '');
   }
 
-  function guestbook(lang, p) {
+  function guestbook(lang, p, home) {
     var list = (site.guestbook || []).filter(function (e) { return e && e.text; })
       .sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; });
     var nl = t(lang).newsletter || {}, su = nl.signup || {};
-    return '<form class="gb-write" data-to="' + esc(site.email || '') + '" data-step="1" novalidate>' +
+    var entries = '<ul class="guestbook">' + list.map(function (e) {
+        return '<li><p class="gb-text">' + md.inline(e.text) + '</p><p class="gb-meta">' + esc(e.name || '') +
+          (e.date ? ' · ' + esc(fmtDate(e.date, lang)) : '') + '</p></li>';
+      }).join('') + '</ul>';
+    var browse = home && list.length ? '<p class="nl-read gb-browse"><a class="more" href="' + link(lang, p.slug) + '">' + esc(p.browse || 'Stöbern') + ' →</a></p>' : '';
+    return (home ? '' : entries) + '<form class="gb-write" data-to="' + esc(site.email || '') + '" data-step="1" novalidate>' +
       '<textarea name="message" rows="1" placeholder="' + esc(p.placeholder || '') + '" aria-label="' + esc(p.title) + '"></textarea>' +
       '<div class="gb-step gb-s1"><button class="btn" type="submit">' + esc(p.send || 'OK') + '</button></div>' +
       '<div class="gb-step gb-s2"><input name="author" autocomplete="name" placeholder="' + esc(p.namePlaceholder || '') + '" aria-label="' + esc(p.namePlaceholder || '') + '">' +
@@ -335,10 +340,7 @@
         '<button class="btn" type="submit">' + esc(nl.button || 'OK') + '</button>' +
         '<p class="nl-msg" aria-live="polite" data-ok="' + esc(nl.ok || '✓') + '" data-error="' + esc(nl.error || '×') + '"></p></form>' : '') +
       '</div>' +
-      '<ul class="guestbook">' + list.map(function (e) {
-        return '<li><p class="gb-text">' + md.inline(e.text) + '</p><p class="gb-meta">' + esc(e.name || '') +
-          (e.date ? ' · ' + esc(fmtDate(e.date, lang)) : '') + '</p></li>';
-      }).join('') + '</ul>';
+      browse;
   }
 
   // entries are sent to Daniel by mail (FormSubmit) and published by him in the editor
@@ -349,7 +351,7 @@
     var grow = function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; f.classList.toggle('has-text', !!ta.value.trim()); };
     ta.addEventListener('input', grow);
     ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); f.requestSubmit(); } });
-    if (!f.closest('.home-gb')) setTimeout(function () { ta.focus(); }, 300);
+    if (!f.closest('.home-gb')) setTimeout(function () { ta.focus({ preventScroll: true }); }, 300);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!ta.value.trim()) { ta.focus(); return; }

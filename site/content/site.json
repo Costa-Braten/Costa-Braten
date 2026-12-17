@@ -119,7 +119,8 @@
           "sign": "Eintragen",
           "thanks": "Danke! Dein Eintrag erscheint hier, sobald ich ihn gelesen habe.",
           "passage": "Magst du auch die Playful Passage bekommen?",
-          "error": "Hat nicht geklappt. Versuch es bitte nochmal."
+          "error": "Hat nicht geklappt. Versuch es bitte nochmal.",
+          "browse": "Stöbern"
         },
         {
           "slug": "impressum",
@@ -239,7 +240,8 @@
           "sign": "Sign",
           "thanks": "Thank you! Your entry shows up here once I’ve read it.",
           "passage": "Would you like to get the Playful Passage too?",
-          "error": "That didn’t work. Please try again."
+          "error": "That didn’t work. Please try again.",
+          "browse": "Browse"
         },
         {
           "slug": "legal-notice",
@@ -359,7 +361,8 @@
           "sign": "Firmar",
           "thanks": "¡Gracias! Tu mensaje aparecerá aquí en cuanto lo lea.",
           "passage": "¿Quieres recibir también la Playful Passage?",
-          "error": "No ha funcionado. Inténtalo de nuevo."
+          "error": "No ha funcionado. Inténtalo de nuevo.",
+          "browse": "Explorar"
         },
         {
           "slug": "aviso-legal",
@@ -479,7 +482,8 @@
           "sign": "Signer",
           "thanks": "Merci ! Ton message apparaîtra ici dès que je l’aurai lu.",
           "passage": "Tu veux aussi recevoir la Playful Passage ?",
-          "error": "Ça n’a pas marché. Réessaie, s’il te plaît."
+          "error": "Ça n’a pas marché. Réessaie, s’il te plaît.",
+          "browse": "Parcourir"
         },
         {
           "slug": "mentions-legales",
