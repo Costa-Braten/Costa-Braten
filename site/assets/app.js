@@ -360,10 +360,13 @@
       // FormSubmit often needs a minute to answer: thank the visitor right away unless it fails fast
       var failed = false, thanked = false;
       var thank = function () { if (failed || thanked) return; thanked = true; f.hidden = true; document.querySelector('.gb-thanks').hidden = false; };
-      fetch('https://formsubmit.co/ajax/' + f.getAttribute('data-to'), {
+      var who = f.author.value.trim(), text = ta.value.trim(), key = site.guestbookKey;
+      // Web3Forms (fast) once a key is set, FormSubmit otherwise
+      fetch(key ? 'https://api.web3forms.com/submit' : 'https://formsubmit.co/ajax/' + f.getAttribute('data-to'), {
         method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: 'Gästebuch: ' + f.author.value.trim(), _template: 'box', _captcha: 'false',
-          name: f.author.value.trim(), message: ta.value.trim(), seite: location.href })
+        body: JSON.stringify(key
+          ? { access_key: key, subject: 'Gästebuch: ' + who, from_name: 'danielstofft.com', name: who, message: text, seite: location.href }
+          : { _subject: 'Gästebuch: ' + who, _template: 'box', _captcha: 'false', name: who, message: text, seite: location.href })
       }).then(thank, function () {
         if (thanked) return;
         failed = true; msg.textContent = msg.getAttribute('data-error'); btns.forEach(function (b) { b.disabled = false; });

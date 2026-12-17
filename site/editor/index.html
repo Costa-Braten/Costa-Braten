@@ -22,6 +22,7 @@
       <select id="doc" aria-label="Dokument"></select>
       <nav id="langs" class="langs"></nav>
       <span class="grow"></span>
+      <button type="button" id="photo" title="Foto bearbeiten" hidden>Foto</button>
       <button type="button" id="preview" title="Vorschau (⌘P)">Vorschau</button>
       <button type="button" id="help" title="Hilfe">?</button>
       <button type="button" id="save" title="Speichern (⌘S)">Speichern</button>
@@ -32,6 +33,22 @@
     </main>
     <footer class="foot"><span id="count"></span><span id="status"></span></footer>
     <div id="drop" class="drop" hidden>Bild ablegen</div>
+  </div>
+
+  <!-- photo -->
+  <div id="photobox" class="photobox" hidden>
+    <div class="phcard">
+      <canvas id="ph-canvas" width="900" height="600" title="Ziehen zum Verschieben"></canvas>
+      <div class="ph-row">
+        <label class="ph-zoom">Größe <input id="ph-zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+        <button type="button" id="ph-cut">Hintergrund entfernen</button>
+        <label class="ph-new">Neues Foto<input id="ph-file" type="file" accept="image/*" hidden></label>
+      </div>
+      <div class="ph-row end">
+        <button type="button" class="quiet" id="ph-cancel">Abbrechen</button>
+        <button type="button" id="ph-ok">Übernehmen</button>
+      </div>
+    </div>
   </div>
 
   <!-- help -->
