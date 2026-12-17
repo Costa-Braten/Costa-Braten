@@ -144,6 +144,7 @@
   // sign-up without leaving the page: Ghost members API (German), Substack (prefilled, new tab)
   function bindSignups() {
     document.querySelectorAll('.nl-form').forEach(function (f) {
+      if (f.dataset.bound) return; f.dataset.bound = '1';
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var input = f.querySelector('input'), msg = f.querySelector('.nl-msg'), btn = f.querySelector('button');
@@ -311,21 +312,62 @@
     var p = (c.pages || []).filter(function (x) { return x.slug === slug; })[0];
     if (!p) return notFound(lang);
     document.title = p.title + ' · ' + site.name;
-    return '<section class="page' + (p.legal ? ' legal' : '') + '"><p class="label">' + esc(p.label || site.name) + '</p>' +
+    return '<section class="page' + (p.legal ? ' legal' : '') + '">' + (p.label ? '<p class="label">' + esc(p.label) + '</p>' : '') +
       '<h1>' + esc(p.heading || p.title) + '</h1>' +
-      '<div class="prose">' + md.render(p.body) + '</div>' + (p.guestbook ? guestbook(lang, p) : '') + '</section>' +
+      (p.body ? '<div class="prose">' + md.render(p.body) + '</div>' : '') + (p.guestbook ? guestbook(lang, p) : '') + '</section>' +
       (p.newsletter ? newsletterBlock(lang) : '');
   }
 
   function guestbook(lang, p) {
-    var L = t(lang).labels || {};
     var list = (site.guestbook || []).filter(function (e) { return e && e.text; })
       .sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; });
-    return '<p class="nl-go"><a class="btn" href="' + mailto(L.mailGuestbook) + '">' + esc(p.button || 'E-Mail') + ' →</a></p>' +
+    var nl = t(lang).newsletter || {}, su = nl.signup || {};
+    return '<form class="gb-write" data-to="' + esc(site.email || '') + '" data-step="1" novalidate>' +
+      '<textarea name="message" rows="1" placeholder="' + esc(p.placeholder || '') + '" aria-label="' + esc(p.title) + '"></textarea>' +
+      '<div class="gb-step gb-s1"><button class="btn" type="submit">' + esc(p.send || 'OK') + '</button></div>' +
+      '<div class="gb-step gb-s2"><input name="author" autocomplete="name" placeholder="' + esc(p.namePlaceholder || '') + '" aria-label="' + esc(p.namePlaceholder || '') + '">' +
+        '<button class="btn" type="submit">' + esc(p.sign || 'OK') + '</button></div>' +
+      '<p class="gb-msg" aria-live="polite" data-error="' + esc(p.error || '×') + '"></p></form>' +
+      '<div class="gb-thanks" hidden><p>' + esc(p.thanks || '') + '</p>' +
+      (su.url ? '<p class="gb-ask">' + esc(p.passage || '') + '</p>' +
+        '<form class="nl-form" data-provider="' + esc(su.provider || '') + '" data-url="' + esc(su.url) + '" novalidate>' +
+        '<input type="email" name="email" autocomplete="email" placeholder="' + esc(nl.placeholder || 'E-Mail') + '" aria-label="' + esc(nl.placeholder || 'E-Mail') + '">' +
+        '<button class="btn" type="submit">' + esc(nl.button || 'OK') + '</button>' +
+        '<p class="nl-msg" aria-live="polite" data-ok="' + esc(nl.ok || '✓') + '" data-error="' + esc(nl.error || '×') + '"></p></form>' : '') +
+      '</div>' +
       '<ul class="guestbook">' + list.map(function (e) {
-        return '<li><blockquote>' + md.inline(e.text) + '</blockquote><p class="gb-meta">' + esc(e.name || '') +
-          (e.date ? ', ' + esc(fmtDate(e.date, lang)) : '') + '</p></li>';
-      }).join('') + '</ul>' + (list.length < 2 ? '<p class="muted">' + esc(L.guestbookEmpty || '') + '</p>' : '');
+        return '<li><p class="gb-text">' + md.inline(e.text) + '</p><p class="gb-meta">' + esc(e.name || '') +
+          (e.date ? ' · ' + esc(fmtDate(e.date, lang)) : '') + '</p></li>';
+      }).join('') + '</ul>';
+  }
+
+  // entries are sent to Daniel by mail (FormSubmit) and published by him in the editor
+  function bindGuestbook() {
+    var f = document.querySelector('.gb-write');
+    if (!f) return;
+    var ta = f.message, msg = f.querySelector('.gb-msg');
+    var grow = function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; f.classList.toggle('has-text', !!ta.value.trim()); };
+    ta.addEventListener('input', grow);
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); f.requestSubmit(); } });
+    setTimeout(function () { ta.focus(); }, 300);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!ta.value.trim()) { ta.focus(); return; }
+      if (f.getAttribute('data-step') === '1') { f.setAttribute('data-step', '2'); setTimeout(function () { f.author.focus(); }, 250); return; }
+      if (!f.author.value.trim()) { f.author.focus(); return; }
+      var btns = f.querySelectorAll('button'); btns.forEach(function (b) { b.disabled = true; });
+      msg.textContent = '…';
+      fetch('https://formsubmit.co/ajax/' + f.getAttribute('data-to'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: 'Gästebuch: ' + f.author.value.trim(), _template: 'box', _captcha: 'false',
+          name: f.author.value.trim(), message: ta.value.trim(), seite: location.href })
+      }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          if (j && String(j.success) === 'false') throw new Error(j.message);
+          f.hidden = true; document.querySelector('.gb-thanks').hidden = false;
+        })
+        .catch(function () { msg.textContent = msg.getAttribute('data-error'); btns.forEach(function (b) { b.disabled = false; }); });
+    });
   }
 
   function notFound(lang) {
@@ -362,6 +404,7 @@
     bindSearch(r.lang);
     mountSignups();
     bindSignups();
+    bindGuestbook();
     window.scrollTo(0, 0);
   }
 

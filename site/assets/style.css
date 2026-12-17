@@ -310,3 +310,29 @@ body.bg-black { --bg: #000; --fg: #f2f0ea; --muted: #8e8c86; --soft: #4a4945; --
 .archive-list .kw { display: block; margin-top: 6px; font-family: var(--font); font-size: 14px; color: var(--muted); }
 .archive-list a:hover .post-title { color: var(--accent); }
 .nl-form { max-width: 440px; }
+
+/* small print sits right under the field */
+.nl-msg:empty { display: none; }
+.nl-side .pitch, .m-band .newsletter .nl-side .pitch { margin: 8px 0 0; order: 0; }
+
+/* guestbook: a quiet writing line in the spirit of iA Writer */
+@font-face { font-family: 'iA Writer Quattro'; src: url('../editor/fonts/iAWriterQuattroS-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+.gb-write { margin: 28px 0 0; }
+.gb-write textarea { display: block; width: 100%; min-height: 1.75em; resize: none; overflow: hidden; padding: 0; border: 0; outline: none;
+  background: transparent; color: var(--fg); caret-color: #19a6f7; font: 19px/1.75 'iA Writer Quattro', ui-monospace, monospace; }
+.gb-write textarea::placeholder { color: var(--muted); opacity: .6; }
+.gb-step { display: flex; gap: 10px; flex-wrap: wrap; max-width: 440px; max-height: 0; overflow: hidden; opacity: 0; transform: translateY(-6px);
+  transition: opacity .35s ease, transform .35s ease, max-height .35s ease, margin .35s ease; }
+.gb-write.has-text[data-step="1"] .gb-s1, .gb-write[data-step="2"] .gb-s2 { max-height: 80px; opacity: 1; transform: none; margin-top: 22px; }
+.gb-step input { flex: 1 1 200px; min-width: 0; padding: 13px 16px; font: inherit; font-family: var(--font); font-size: 16px; color: var(--fg);
+  background: transparent; border: 1px solid var(--soft); border-radius: 4px; outline: none; }
+.gb-step input:focus { border-color: var(--fg); }
+.gb-step .btn { padding: 13px 22px; font-size: 16px; text-transform: none; cursor: pointer; }
+.gb-msg { margin: 8px 0 0; font-family: var(--font); font-size: 14px; color: var(--muted); } .gb-msg:empty { display: none; }
+.gb-thanks { margin-top: 28px; animation: gbIn .5s ease both; max-width: 440px; }
+.gb-thanks .gb-ask { color: var(--muted); margin: 18px 0 10px; }
+@keyframes gbIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.guestbook { margin-top: 56px; } .guestbook:empty { display: none; }
+.guestbook li { border: 0; padding: 0 0 30px; }
+.gb-text { margin: 0; font-size: 18px; }
+.gb-meta { margin: 6px 0 0; font-size: 14px; }

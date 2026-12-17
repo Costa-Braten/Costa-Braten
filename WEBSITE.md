@@ -29,13 +29,19 @@ Beim ersten Öffnen braucht der Editor einen **Fine-grained Personal Access Toke
 <https://github.com/settings/personal-access-tokens/new> → *Only select repositories* → dieses Repo →
 *Permissions → Contents: Read and write*. Der Token bleibt nur in deinem Browser gespeichert.
 
-- **Seite**: alle Texte je Sprache (Tabs DE/EN/ES/FR, „+ Sprache“ für weitere), Abschnitte, Unterseiten, Links.
-- **Beiträge**: öffnet den Schreibmodus – Vollbild, iA-Writer-Schrift, Markdown.
-  - Toolbar & Shortcuts: ⌘B fett, ⌘I kursiv, ⌘K Link, ⇧⌘I Bild, ⌘1–3 Überschrift, ⌘P Vorschau, ⌘S speichern, Esc fertig
-  - Bilder per Button, Drag & Drop oder Einfügen (⌘V) – werden automatisch nach `assets/uploads/` hochgeladen
-  - URL über markierten Text einfügen → wird zum Link; Listen setzen sich mit Enter fort
-  - „Fokus“ (Typewriter-Modus), „Info“ (Titel, Datum, Sprache, Tags, Entwurf), Wort-/Zeichenzähler
-- **Speichern & veröffentlichen** erzeugt einen Commit; ca. 1 Minute später ist die Seite aktualisiert.
+Oben wählst du das Dokument: **Start**, **Playful Passage**, **Gästebuch**, **Impressum**, **Datenschutz**, **Google**.
+Jedes ist reines Markdown. Hilfe gibt es über das **?**.
+
+Schreib auf Deutsch. Beim Speichern (⌘S) werden geänderte deutsche Texte automatisch nach Englisch, Spanisch und Französisch übersetzt.
+Danach kannst du die Übersetzung in der jeweiligen Sprache noch von Hand verbessern.
+
+Bilder reinziehen oder einfügen, sie werden nach `assets/uploads/` hochgeladen. ⌘B fett, ⌘I kursiv, ⌘K Link, ⌘P Vorschau.
+
+Gästebuch: Einträge kommen per Mail (FormSubmit) an hello@danielstofft.com. Beim allerersten Eintrag schickt FormSubmit
+eine Bestätigungsmail, die einmal bestätigt werden muss. Veröffentlichen: im Editor unter „Gästebuch“ als
+`## Name · 2026-12-24` mit dem Text darunter eintragen und speichern.
+
+Neue Playful-Passage-Ausgaben aus Ghost erscheinen automatisch (täglich und bei jeder Änderung).
 
 ## Design
 
