@@ -166,7 +166,7 @@
   }
 
   function postList(lang, list) {
-    if (!list.length) return '<p class="muted">' + esc(t(lang).labels.noPosts || '—') + '</p>';
+    if (!list.length) return '<p class="muted">' + esc(t(lang).labels.noPosts || '') + '</p>';
     return '<ul class="post-list">' + list.map(function (p) {
       return '<li><a href="' + link(lang, 'blog/' + p.slug) + '">' +
         '<span class="post-title">' + esc(p.title) + '</span>' +
@@ -303,7 +303,7 @@
       .sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; });
     return '<p class="nl-go"><a class="btn" href="' + mailto(L.mailGuestbook) + '">' + esc(p.button || 'E-Mail') + ' →</a></p>' +
       '<ul class="guestbook">' + list.map(function (e) {
-        return '<li><blockquote>' + md.inline(e.text) + '</blockquote><p class="gb-meta">— ' + esc(e.name || '') +
+        return '<li><blockquote>' + md.inline(e.text) + '</blockquote><p class="gb-meta">' + esc(e.name || '') +
           (e.date ? ', ' + esc(fmtDate(e.date, lang)) : '') + '</p></li>';
       }).join('') + '</ul>' + (list.length < 2 ? '<p class="muted">' + esc(L.guestbookEmpty || '') + '</p>' : '');
   }
