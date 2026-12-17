@@ -273,3 +273,11 @@ body.bg-black { --bg: #000; --fg: #f2f0ea; --muted: #8e8c86; --soft: #4a4945; --
 .bg-black .lang-menu { box-shadow: 0 10px 30px rgba(0,0,0,.6); }
 .page.legal .prose p { white-space: pre-line; }
 .page.legal .prose h2 { font-size: 22px; margin-top: 1.6em; }
+
+/* no dividing lines: header and newsletter flow into the page */
+.theme-minimal-steel-deluxe .site-header { border-bottom: 0; }
+.bg-black .m-band { background: transparent; border: 0; }
+.m-band .newsletter { padding-top: 24px; }
+.bg-black .site-footer, .bg-black .site-header { border: 0; }
+.bg-black .m-band .newsletter { border: 0; }
+.footer-meta a { border: 0; color: var(--muted); } .footer-meta a:hover { color: var(--fg); }

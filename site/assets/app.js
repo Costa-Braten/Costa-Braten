@@ -135,7 +135,7 @@
         '<button class="btn" type="submit">' + esc(c.button || 'OK') + '</button></form>';
     }
     return '<section class="newsletter">' +
-      '<p class="label">' + esc(c.label || 'newsletter') + '</p>' +
+      (c.label ? '<p class="label">' + esc(c.label) + '</p>' : '') +
       (c.title ? '<h2>' + esc(c.title) + '</h2>' : '') +
       (c.text ? '<div class="prose">' + md.render(c.text) + '</div>' : '') + form +
       (c.pitch ? '<p class="pitch">' + md.inline(c.pitch) + '</p>' : '') +

@@ -83,14 +83,14 @@
         }
       ],
       "newsletter": {
-        "label": "newsletter",
+        "label": "",
         "title": "Playful Passage",
         "text": "Ich teile hier, woran ich gerade arbeite und was mich bewegt, von neuen Spielprototypen bis zu Erkenntnissen aus der Therapie. Wenn dich das neugierig macht, begleite mich ein Stück.",
         "site": "",
-        "pitch": "Kostenlos, unregelmäßig, ohne Spam. Abmelden geht jederzeit.",
+        "pitch": "Kostenlos und unregelmäßig.",
         "button": "Zur Playful Passage",
         "buttonUrl": "https://www.playtipus.games/tag/playful-passage/",
-        "archiveLabel": "Oder alle Ausgaben hier lesen"
+        "archiveLabel": "Bisherige Ausgaben"
       },
       "pages": [
         {
@@ -192,14 +192,14 @@
         }
       ],
       "newsletter": {
-        "label": "newsletter",
+        "label": "",
         "title": "Playful Passage",
         "text": "Here I share what I'm working on and what moves me, from new game prototypes to insights from therapy. If that sparks your curiosity, come along for a while.",
         "site": "",
-        "pitch": "Free, occasional, no spam. Unsubscribe anytime.",
+        "pitch": "Free and occasional.",
         "button": "Go to Playful Passage",
         "buttonUrl": "https://playfulpassage.substack.com",
-        "archiveLabel": "Or read all issues here"
+        "archiveLabel": "Past issues"
       },
       "pages": [
         {
@@ -301,14 +301,14 @@
         }
       ],
       "newsletter": {
-        "label": "newsletter",
+        "label": "",
         "title": "Playful Passage",
         "text": "Aquí comparto en qué estoy trabajando y lo que me mueve, desde nuevos prototipos de juegos hasta aprendizajes de la terapia. Si te da curiosidad, acompáñame un trecho.",
         "site": "",
-        "pitch": "Gratis, de vez en cuando, sin spam. En inglés.",
+        "pitch": "Gratis y de vez en cuando.",
         "button": "Ir a Playful Passage",
         "buttonUrl": "https://playfulpassage.substack.com",
-        "archiveLabel": "O lee aquí todas las ediciones"
+        "archiveLabel": "Ediciones anteriores"
       },
       "pages": [
         {
@@ -410,14 +410,14 @@
         }
       ],
       "newsletter": {
-        "label": "newsletter",
+        "label": "",
         "title": "Playful Passage",
         "text": "Ici, je partage ce sur quoi je travaille et ce qui me touche, des nouveaux prototypes de jeux aux enseignements de la thérapie. Si cela t’intrigue, accompagne-moi un bout de chemin.",
         "site": "",
-        "pitch": "Gratuit, de temps en temps, sans spam. En anglais.",
+        "pitch": "Gratuit et irrégulier.",
         "button": "Aller à Playful Passage",
         "buttonUrl": "https://playfulpassage.substack.com",
-        "archiveLabel": "Ou lire tous les numéros ici"
+        "archiveLabel": "Numéros précédents"
       },
       "pages": [
         {
