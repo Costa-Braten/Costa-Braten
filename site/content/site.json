@@ -78,31 +78,21 @@
           "items": [
             {
               "title": "Playtipus Games",
-              "logo": "assets/logos/playtipus.png",
               "meta": "spiele",
               "url": "https://playtipus.games",
-              "text": "Ich gestalte Spiele."
+              "text": "Analoge Spiele fürs echte Leben, so absurd wie unser schöner Planet."
             },
             {
               "title": "Praxis Beweggründe",
-              "logo": "assets/logos/beweggruende.svg",
               "meta": "therapie & beratung",
               "url": "https://bwggrn.de",
-              "text": "Systemische Psychotherapie (i.A.) und psychologische Beratung – online oder offline im Raum Rosenheim."
+              "text": "Psychologische Beratung und Paarberatung in Bad Endorf und online."
             },
             {
               "title": "Der springende Punkt",
-              "logo": "assets/logos/derspringende.svg",
               "meta": "podcast",
               "url": "https://www.derspringen.de/",
-              "text": "Podcast mit Daniel & Jonas. Kopf aus, Ton an."
-            },
-            {
-              "title": "Improvisation",
-              "logo": "",
-              "meta": "theater",
-              "url": "",
-              "text": "Ich liebe es zu improvisieren."
+              "text": "Mein Podcast mit Jonas: zwei Freunde, ein Tisch, Kopf aus, Ton an."
             }
           ]
         }
@@ -137,7 +127,8 @@
         "search": "Texte durchsuchen …",
         "email": "E-Mail",
         "back": "zurück",
-        "topics": "themen"
+        "topics": "themen",
+        "original": "Zuerst erschienen bei"
       }
     },
     "en": {
@@ -160,31 +151,21 @@
           "items": [
             {
               "title": "Playtipus Games",
-              "logo": "assets/logos/playtipus.png",
               "meta": "games",
               "url": "https://playtipus.games",
-              "text": "I design games."
+              "text": "Analogue games for real life, as absurd as our beautiful planet."
             },
             {
               "title": "Praxis Beweggründe",
-              "logo": "assets/logos/beweggruende.svg",
               "meta": "therapy & counseling",
               "url": "https://bwggrn.de",
-              "text": "Systemic psychotherapy and psychological counseling – online and offline in Rosenheim."
+              "text": "Psychological and couples counseling, in Bad Endorf and online."
             },
             {
               "title": "Der springende Punkt",
-              "logo": "assets/logos/derspringende.svg",
               "meta": "podcast",
               "url": "https://www.derspringen.de/",
-              "text": "A German podcast with Daniel & Jonas."
-            },
-            {
-              "title": "Improvisation",
-              "logo": "",
-              "meta": "theatre",
-              "url": "",
-              "text": "I love to improvise."
+              "text": "My German podcast with Jonas: two friends, one table, new views."
             }
           ]
         }
@@ -219,7 +200,8 @@
         "search": "Search …",
         "email": "Email",
         "back": "back",
-        "topics": "topics"
+        "topics": "topics",
+        "original": "First published at"
       }
     },
     "es": {
@@ -242,31 +224,21 @@
           "items": [
             {
               "title": "Playtipus Games",
-              "logo": "assets/logos/playtipus.png",
               "meta": "juegos",
               "url": "https://playtipus.games",
-              "text": "Diseño juegos."
+              "text": "Juegos analógicos para la vida real, absurdos como nuestro planeta."
             },
             {
               "title": "Praxis Beweggründe",
-              "logo": "assets/logos/beweggruende.svg",
               "meta": "terapia y coaching",
               "url": "https://bwggrn.de",
-              "text": "Psicoterapia sistémica (en formación), asesoramiento psicológico y coaching, en línea o en persona en Rosenheim."
+              "text": "Asesoramiento psicológico y de pareja, en Bad Endorf y en línea."
             },
             {
               "title": "Der springende Punkt",
-              "logo": "assets/logos/derspringende.svg",
               "meta": "podcast",
               "url": "https://www.derspringen.de/",
-              "text": "Un pódcast en alemán con Daniel y Jonas."
-            },
-            {
-              "title": "Improvisación",
-              "logo": "",
-              "meta": "teatro",
-              "url": "",
-              "text": "Me encanta improvisar."
+              "text": "Mi pódcast en alemán con Jonas: dos amigos, una mesa, otra mirada."
             }
           ]
         }
@@ -301,7 +273,8 @@
         "search": "Buscar …",
         "email": "Correo",
         "back": "volver",
-        "topics": "temas"
+        "topics": "temas",
+        "original": "Publicado primero en"
       }
     },
     "fr": {
@@ -324,31 +297,21 @@
           "items": [
             {
               "title": "Playtipus Games",
-              "logo": "assets/logos/playtipus.png",
               "meta": "jeux",
               "url": "https://playtipus.games",
-              "text": "Je conçois des jeux."
+              "text": "Des jeux analogiques pour la vraie vie, absurdes comme notre planète."
             },
             {
               "title": "Praxis Beweggründe",
-              "logo": "assets/logos/beweggruende.svg",
               "meta": "thérapie & coaching",
               "url": "https://bwggrn.de",
-              "text": "Psychothérapie systémique (en formation), conseil psychologique et coaching, en ligne ou en présentiel à Rosenheim."
+              "text": "Conseil psychologique et conjugal, à Bad Endorf et en ligne."
             },
             {
               "title": "Der springende Punkt",
-              "logo": "assets/logos/derspringende.svg",
               "meta": "podcast",
               "url": "https://www.derspringen.de/",
-              "text": "Un podcast en allemand avec Daniel et Jonas."
-            },
-            {
-              "title": "Improvisation",
-              "logo": "",
-              "meta": "théâtre",
-              "url": "",
-              "text": "J'adore improviser."
+              "text": "Mon podcast allemand avec Jonas : deux amis, une table, un regard neuf."
             }
           ]
         }
@@ -383,7 +346,8 @@
         "search": "Rechercher …",
         "email": "E-mail",
         "back": "retour",
-        "topics": "thèmes"
+        "topics": "thèmes",
+        "original": "Publié d’abord sur"
       }
     }
   }
