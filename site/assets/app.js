@@ -279,18 +279,12 @@
     return html;
   }
 
-  // archive: just titles with three keywords each
-  function keywordsOf(p, lang) {
-    var k = (site.keywords || {})[p.slug];
-    return (k && (k[lang] || k.en || k.de)) || (p.keywords || '');
-  }
+  // archive: just the titles
   function blog(lang) {
     var c = t(lang);
     document.title = (c.blogTitle || 'Playful Passage') + ' · ' + site.name;
     return '<section class="page archive"><ul class="archive-list">' + postsFor(lang).map(function (p) {
-      var k = keywordsOf(p, lang);
-      return '<li><a href="' + link(lang, 'blog/' + p.slug) + '"><span class="post-title">' + esc(p.title) + '</span>' +
-        (k ? '<span class="kw">' + esc(k) + '</span>' : '') + '</a></li>';
+      return '<li><a href="' + link(lang, 'blog/' + p.slug) + '"><span class="post-title">' + esc(p.title) + '</span></a></li>';
     }).join('') + '</ul></section>' + (isDeluxe() ? '<div class="m-band">' + newsletterBlock(lang, true) + '</div>' : newsletterBlock(lang, true));
   }
 
