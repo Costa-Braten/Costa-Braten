@@ -2,7 +2,7 @@
   "name": "Daniel Geronimo Stofft",
   "photo": "assets/uploads/daniel.jpg",
   "photoWide": "assets/uploads/daniel-see.jpg",
-  "theme": "minimal",
+  "theme": "magazine",
   "email": "hello@danielstofft.com",
   "languages": [
     {
@@ -64,7 +64,7 @@
       "kicker": "",
       "hello": "Hi, ich bin Daniel.",
       "tagline": "Daniel Geronimo Stofft",
-      "intro": "Ich gestalte [Spiele](https://playtipus.games), arbeite als systemischer [Psychotherapeut](https://bwggrn.de) (i.A.), experimentiere mit [Podcasting](http://derspringen.de/) und liebe es zu improvisieren.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9) ist meine Heimatstadt und mein aktueller Wohnort.\n\nIch biete psychologische [Beratung](https://bwggrn.de) (online oder offline im Raum Rosenheim).\n\nNeue Menschen kennenzulernen ist mir eine Freude! Schreib einfach ein [Hallo](mailto:hello@danielstofft.com).",
+      "intro": "Ich gestalte [Spiele](https://playtipus.games), arbeite als systemischer [Psychotherapeut](https://bwggrn.de) (i.A.), experimentiere mit [Podcasting](https://www.derspringen.de/) und liebe es zu improvisieren.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9) ist meine Heimatstadt und mein aktueller Wohnort.\n\nIch biete psychologische [Beratung](https://bwggrn.de) (online oder offline im Raum Rosenheim).\n\nNeue Menschen kennenzulernen ist mir eine Freude! Schreib einfach ein [Hallo](mailto:hello@danielstofft.com).",
       "cta": [],
       "nav": {
         "blog": "texte"
@@ -78,24 +78,28 @@
           "items": [
             {
               "title": "Playtipus Games",
+              "logo": "assets/logos/playtipus.png",
               "meta": "spiele",
               "url": "https://playtipus.games",
               "text": "Ich gestalte Spiele."
             },
             {
               "title": "Praxis Beweggründe",
+              "logo": "assets/logos/beweggruende.svg",
               "meta": "therapie & beratung",
               "url": "https://bwggrn.de",
               "text": "Systemische Psychotherapie (i.A.) und psychologische Beratung – online oder offline im Raum Rosenheim."
             },
             {
-              "title": "derspringen.de",
-              "meta": "podcasting",
-              "url": "http://derspringen.de/",
-              "text": "Ich experimentiere mit Podcasting."
+              "title": "Der springende Punkt",
+              "logo": "assets/logos/derspringende.svg",
+              "meta": "podcast",
+              "url": "https://www.derspringen.de/",
+              "text": "Podcast mit Daniel & Jonas. Kopf aus, Ton an."
             },
             {
               "title": "Improvisation",
+              "logo": "",
               "meta": "theater",
               "url": "",
               "text": "Ich liebe es zu improvisieren."
@@ -156,24 +160,28 @@
           "items": [
             {
               "title": "Playtipus Games",
+              "logo": "assets/logos/playtipus.png",
               "meta": "games",
               "url": "https://playtipus.games",
               "text": "I design games."
             },
             {
               "title": "Praxis Beweggründe",
+              "logo": "assets/logos/beweggruende.svg",
               "meta": "therapy & counseling",
               "url": "https://bwggrn.de",
               "text": "Systemic psychotherapy and psychological counseling – online and offline in Rosenheim."
             },
             {
-              "title": "derspringende",
-              "meta": "podcasting",
-              "url": "https://www.youtube.com/@derspringende",
-              "text": "I experiment with podcasting."
+              "title": "Der springende Punkt",
+              "logo": "assets/logos/derspringende.svg",
+              "meta": "podcast",
+              "url": "https://www.derspringen.de/",
+              "text": "A German podcast with Daniel & Jonas."
             },
             {
               "title": "Improvisation",
+              "logo": "",
               "meta": "theatre",
               "url": "",
               "text": "I love to improvise."
@@ -234,24 +242,28 @@
           "items": [
             {
               "title": "Playtipus Games",
+              "logo": "assets/logos/playtipus.png",
               "meta": "juegos",
               "url": "https://playtipus.games",
               "text": "Diseño juegos."
             },
             {
               "title": "Praxis Beweggründe",
+              "logo": "assets/logos/beweggruende.svg",
               "meta": "terapia y coaching",
               "url": "https://bwggrn.de",
               "text": "Psicoterapia sistémica (en formación), asesoramiento psicológico y coaching, en línea o en persona en Rosenheim."
             },
             {
-              "title": "derspringende",
-              "meta": "podcasting",
-              "url": "https://www.youtube.com/@derspringende",
-              "text": "Experimento con el podcasting."
+              "title": "Der springende Punkt",
+              "logo": "assets/logos/derspringende.svg",
+              "meta": "podcast",
+              "url": "https://www.derspringen.de/",
+              "text": "Un pódcast en alemán con Daniel y Jonas."
             },
             {
               "title": "Improvisación",
+              "logo": "",
               "meta": "teatro",
               "url": "",
               "text": "Me encanta improvisar."
@@ -312,24 +324,28 @@
           "items": [
             {
               "title": "Playtipus Games",
+              "logo": "assets/logos/playtipus.png",
               "meta": "jeux",
               "url": "https://playtipus.games",
               "text": "Je conçois des jeux."
             },
             {
               "title": "Praxis Beweggründe",
+              "logo": "assets/logos/beweggruende.svg",
               "meta": "thérapie & coaching",
               "url": "https://bwggrn.de",
               "text": "Psychothérapie systémique (en formation), conseil psychologique et coaching, en ligne ou en présentiel à Rosenheim."
             },
             {
-              "title": "derspringende",
-              "meta": "podcasting",
-              "url": "https://www.youtube.com/@derspringende",
-              "text": "J'expérimente le podcasting."
+              "title": "Der springende Punkt",
+              "logo": "assets/logos/derspringende.svg",
+              "meta": "podcast",
+              "url": "https://www.derspringen.de/",
+              "text": "Un podcast en allemand avec Daniel et Jonas."
             },
             {
               "title": "Improvisation",
+              "logo": "",
               "meta": "théâtre",
               "url": "",
               "text": "J'adore improviser."
