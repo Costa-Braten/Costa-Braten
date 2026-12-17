@@ -365,7 +365,8 @@
       var body;
       if (key) {   // plain form data: no CORS preflight
         body = new FormData();
-        [['access_key', key], ['subject', 'Gästebuch: ' + who], ['from_name', 'danielstofft.com'], ['name', who], ['message', text], ['seite', location.href]]
+        [['access_key', key], ['subject', 'Gästebuch: ' + who], ['from_name', 'danielstofft.com'], ['name', who], ['message', text],
+          ['freischalten', location.origin + '/editor/#gb=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({ n: who, t: text, d: new Date().toISOString().slice(0, 10) })))))]]
           .forEach(function (kv) { body.append(kv[0], kv[1]); });
       } else {
         body = JSON.stringify({ _subject: 'Gästebuch: ' + who, _template: 'box', _captcha: 'false', name: who, message: text, seite: location.href });
