@@ -8,6 +8,30 @@
   var md = global.Markdown;
   var localImages = {}; // path -> object URL for images not yet deployed
 
+  /* In-page dialogs (native prompt/confirm are blocked in some embeds and feel out of place). */
+  function dialog(message, opts) {
+    opts = opts || {};
+    return new Promise(function (resolve) {
+      var back = el('div', 'w-dialog-back'), box = el('form', 'w-dialog');
+      var msg = el('p', 'w-dialog-msg', message), input = null;
+      box.appendChild(msg);
+      if (opts.input) { input = el('input'); input.type = 'text'; input.value = opts.value || ''; input.placeholder = opts.placeholder || ''; box.appendChild(input); }
+      var row = el('div', 'w-dialog-row');
+      var cancel = el('button', 'w-btn txt', opts.cancel || 'Abbrechen'); cancel.type = 'button';
+      var ok = el('button', 'w-btn txt strong', opts.ok || 'OK'); ok.type = 'submit';
+      row.append(cancel, ok); box.appendChild(row); back.appendChild(box); document.body.appendChild(back);
+      function finish(v) { document.removeEventListener('keydown', esc, true); back.remove(); resolve(v); }
+      function esc(e) { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); finish(null); } }
+      document.addEventListener('keydown', esc, true);
+      cancel.onclick = function () { finish(null); };
+      back.addEventListener('mousedown', function (e) { if (e.target === back) finish(null); });
+      box.onsubmit = function (e) { e.preventDefault(); finish(input ? input.value : true); };
+      setTimeout(function () { (input || ok).focus(); if (input) input.select(); }, 20);
+    });
+  }
+  function ask(message, value, placeholder) { return dialog(message, { input: true, value: value, placeholder: placeholder }); }
+  function confirmBox(message, okLabel) { return dialog(message, { ok: okLabel || 'Löschen' }).then(function (v) { return !!v; }); }
+
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   function open(opts) {
@@ -106,11 +130,12 @@
     function link() {
       var x = sel();
       var guess = /^https?:\/\//.test(x.t) ? x.t : '';
-      var url = prompt('Link-Adresse (https://…, mailto:…):', guess || 'https://');
-      if (!url || url === 'https://') return;
-      var text = guess ? 'Linktext' : (x.t || 'Linktext');
-      var out = '[' + text + '](' + url.trim() + ')';
-      replace(x.s, x.e, out, x.s + 1, x.s + 1 + text.length);
+      ask('Link-Adresse', guess || 'https://', 'https://… oder mailto:…').then(function (url) {
+        if (!url || url === 'https://') { ta.focus(); return; }
+        var text = guess ? 'Linktext' : (x.t || 'Linktext');
+        var out = '[' + text + '](' + url.trim() + ')';
+        replace(x.s, x.e, out, x.s + 1, x.s + 1 + text.length);
+      });
     }
     function insertImage(path, alt) {
       var at = ta.value.indexOf('\n', ta.selectionEnd); if (at < 0) at = ta.value.length; alt = alt || 'Bildbeschreibung';
@@ -133,7 +158,7 @@
         }).catch(function (err) {
           var i = ta.value.indexOf(token);
           if (i > -1) replace(i, i + token.length, '');
-          alert('Upload fehlgeschlagen: ' + err.message);
+          dialog('Upload fehlgeschlagen: ' + err.message, { ok: 'OK', cancel: 'Schließen' });
         });
       });
     }
@@ -150,7 +175,7 @@
       close.onclick = done;
       up.onclick = function () { file.click(); };
       file.onchange = function () { done(); uploadFiles(file.files); };
-      url.onclick = function () { var u = prompt('Bild-URL:', 'https://'); done(); if (u && u !== 'https://') insertImage(u.trim()); };
+      url.onclick = function () { pop.remove(); ask('Bild-URL', 'https://').then(function (u) { ta.focus(); if (u && u !== 'https://') insertImage(u.trim()); }); };
       (opts.listImages ? opts.listImages() : Promise.resolve([])).then(function (imgs) {
         grid.textContent = imgs.length ? '' : 'Noch keine hochgeladenen Bilder.';
         imgs.forEach(function (img) {
@@ -261,5 +286,5 @@
     return { close: close, textarea: ta };
   }
 
-  global.Writer = { open: open };
+  global.Writer = { open: open, ask: ask, confirm: confirmBox };
 })(window);

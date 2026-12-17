@@ -100,7 +100,7 @@
     if (!c) return '';
     var form = '';
     if (n.provider === 'ghost' && c.site) {
-      form = '<div class="ghost-signup" data-site="' + esc(c.site) + '" data-locale="' + esc(lang) + '"></div>';
+      form = '<div class="ghost-signup" data-site="' + esc(c.site) + '" data-locale="' + esc(lang) + '" data-button="' + esc(c.button || c.title || 'Newsletter') + '"></div>';
     } else if (n.action) {
       form = '<form class="signup" action="' + esc(n.action) + '" method="' + esc(n.method || 'post') + '" target="_blank">' +
         '<input type="email" name="' + esc(n.emailField || 'email') + '" placeholder="' + esc(c.placeholder || 'email') + '" required aria-label="E-Mail">' +
@@ -125,6 +125,11 @@
       s.setAttribute('data-locale', el.getAttribute('data-locale'));
       s.setAttribute('data-button-color', n.buttonColor || '#222222');
       s.setAttribute('data-button-text-color', n.buttonTextColor || '#FFFFFF');
+      // if the script is blocked (ad blocker, strict embed), fall back to a plain link
+      s.onerror = function () {
+        el.innerHTML = '<a class="btn" href="' + esc(el.getAttribute('data-site')) + '#/portal/signup" target="_blank" rel="noopener">' +
+          esc(el.getAttribute('data-button') || 'Newsletter') + ' →</a>';
+      };
       el.appendChild(s);
     });
   }

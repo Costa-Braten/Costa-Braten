@@ -21,8 +21,27 @@
   var LONG = /^(intro|body|text|blogIntro|description|footer)$/;
 
   /* ---------- GitHub API ---------- */
+  /* Demo mode: works without GitHub, reads the live content files, saves nothing. */
+  var demoImages = [];
+  function demoGh(path, opts) {
+    var m = (opts.method || 'GET');
+    if (m === 'PUT') {
+      var name = path.split('/').pop().split('?')[0];
+      var mime = /\.png$/i.test(name) ? 'image/png' : /\.gif$/i.test(name) ? 'image/gif' : /\.webp$/i.test(name) ? 'image/webp' : /\.svg$/i.test(name) ? 'image/svg+xml' : 'image/jpeg';
+      var url = /uploads\//.test(path) ? 'data:' + mime + ';base64,' + opts.body.content : '';
+      if (url) demoImages.push({ name: name, download_url: url });
+      return new Promise(function (r) { setTimeout(function () { r({ content: { sha: 'demo', download_url: url } }); }, 250); });
+    }
+    if (/uploads(\?|$)/.test(path)) {
+      return Promise.resolve([{ name: 'daniel.jpg', download_url: '../assets/uploads/daniel.jpg' }].concat(demoImages));
+    }
+    var file = /posts\.json/.test(path) ? 'posts.json' : 'site.json';
+    return fetch('../content/' + file, { cache: 'no-store' }).then(function (r) { return r.text(); })
+      .then(function (t) { return { sha: 'demo', content: b64encode(t) }; });
+  }
   function gh(path, opts) {
     opts = opts || {};
+    if (cfg && cfg.demo) return demoGh(path, opts);
     return fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + path, {
       method: opts.method || 'GET',
       headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
@@ -117,7 +136,7 @@
           isObj ? h('button', { class: 'mini', type: 'button', text: 'auf/zu', on: { click: function () { box.classList.toggle('collapsed'); } } }) : null,
           h('button', { class: 'mini', type: 'button', text: '↑', on: { click: function () { if (i) { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); markDirty(which); redraw(); } } } }),
           h('button', { class: 'mini', type: 'button', text: '↓', on: { click: function () { if (i < arr.length - 1) { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); markDirty(which); redraw(); } } } }),
-          h('button', { class: 'mini danger', type: 'button', text: '✕', on: { click: function () { if (confirm('Eintrag löschen?')) { arr.splice(i, 1); markDirty(which); redraw(); } } } })
+          h('button', { class: 'mini danger', type: 'button', text: '✕', on: { click: function () { Writer.confirm('Eintrag löschen?').then(function (y) { if (y) { arr.splice(i, 1); markDirty(which); redraw(); } }); } } })
         ]);
         box.appendChild(tools);
         if (isObj) Object.keys(it).forEach(function (k) { box.appendChild(field(it, k, which, depth + 1)); });
@@ -185,12 +204,14 @@
     }
   }
   function addLanguage() {
-    var code = (prompt('Sprachcode (z. B. es, fr, it):') || '').trim().toLowerCase();
+    Writer.ask('Sprachcode der neuen Sprache', '', 'z. B. it, pt, nl').then(function (code) {
+    code = (code || '').trim().toLowerCase();
     if (!/^[a-z]{2}$/.test(code) || state.site.content[code]) return;
     state.site.content[code] = JSON.parse(JSON.stringify(state.site.content[state.site.defaultLanguage]));
     state.site.languages.push({ code: code, label: code.toUpperCase() });
     state.lang = code; markDirty('site'); renderSite();
     status('Sprache ' + code.toUpperCase() + ' angelegt (Inhalte aus Standardsprache kopiert – bitte übersetzen).');
+    });
   }
 
   function renderPosts() {
@@ -241,9 +262,9 @@
      inp('excerpt', 'Kurzbeschreibung'), inp('cover', 'Titelbild (optional, z. B. assets/uploads/…)'),
      h('label', { style: 'display:flex;gap:10px;align-items:center' }, [draft, 'Entwurf (nicht öffentlich)']),
      h('button', { class: 'mini danger', type: 'button', text: 'Beitrag löschen', on: { click: function () {
-       if (!confirm('Diesen Beitrag wirklich löschen?')) return;
+       Writer.confirm('Diesen Beitrag wirklich löschen?').then(function (y) { if (!y) return;
        state.posts.splice(state.posts.indexOf(post), 1); markDirty('posts'); state.post = null;
-       var w = document.querySelector('.writer'); if (w) w.remove(); document.body.classList.remove('writing'); renderPosts();
+       var w = document.querySelector('.writer'); if (w) w.remove(); document.body.classList.remove('writing'); renderPosts(); });
      } } })
     ].forEach(function (n) { wrap.appendChild(n); });
     return wrap;
@@ -295,6 +316,7 @@
 
   function renderSettings() {
     var el = $('#panel-settings'); el.innerHTML = '';
+    if (cfg.demo) { el.appendChild(h('div', { class: 'prose', html: '<p><strong>Demo-Modus</strong>: Es wird nichts gespeichert. Für echte Änderungen neu laden und mit GitHub verbinden.</p>' })); return; }
     el.appendChild(h('div', { class: 'prose', html: '<p>Verbunden mit <strong>' + esc(cfg.owner + '/' + cfg.repo) + '</strong>, Branch <strong>' + esc(cfg.branch) +
       '</strong>, Ordner <strong>' + esc(cfg.dir || '/') + '</strong>.</p>' }));
     el.appendChild(h('button', { class: 'btn ghost', type: 'button', text: 'Abmelden (Token aus diesem Browser löschen)', on: { click: function () {
@@ -324,7 +346,7 @@
     status('Speichere …', false, true);
     jobs.reduce(function (pr, j) { return pr.then(j); }, Promise.resolve()).then(function () {
       state.dirty = { site: false, posts: false }; $('#dirty').textContent = '';
-      status('Gespeichert ✓ – die Seite ist in ca. 1 Minute aktualisiert.');
+      status(cfg.demo ? 'Demo-Modus: Änderungen wurden nicht gespeichert.' : 'Gespeichert ✓ – die Seite ist in ca. 1 Minute aktualisiert.');
     }).catch(function (e) {
       status('Fehler beim Speichern: ' + e.message + (/sha|match/i.test(e.message) ? ' (Datei wurde zwischenzeitlich geändert – Seite neu laden.)' : ''), true);
     });
@@ -347,6 +369,7 @@
   });
   $('#save').addEventListener('click', save);
   window.addEventListener('beforeunload', function (e) { if (state.dirty.site || state.dirty.posts) { e.preventDefault(); e.returnValue = ''; } });
+  $('#demo').addEventListener('click', function () { cfg = { demo: true, owner: 'demo', repo: 'demo', branch: 'main', dir: '' }; start(); });
   $('#login-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = new FormData(e.target);

@@ -65,3 +65,11 @@ body.writing { overflow: hidden; }
 /* markdown fields in the form editor also use the iA type */
 .md-field textarea { font-family: var(--ia); font-size: 15px; line-height: 1.6; caret-color: var(--caret); }
 .md-field .md-actions { display: flex; justify-content: flex-end; margin-top: -2px; }
+
+/* in-page dialogs */
+.w-dialog-back { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.18); display: flex; align-items: flex-start; justify-content: center; padding-top: 18vh; }
+.w-dialog { width: min(440px, calc(100% - 32px)); background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.12); font-family: var(--ia); }
+.w-dialog-msg { margin: 0 0 12px; font-size: 14px; }
+.w-dialog input { width: 100%; font-family: var(--ia); font-size: 15px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg); caret-color: var(--caret); }
+.w-dialog input:focus { outline: none; border-color: var(--caret); }
+.w-dialog-row { display: flex; justify-content: flex-end; gap: 6px; margin-top: 14px; }
