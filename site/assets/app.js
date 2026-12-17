@@ -21,7 +21,7 @@
   function langs() { return site.languages.map(function (l) { return l.code; }); }
 
   function detectLang() {
-    var stored = localStorage.getItem('lang');
+    var stored = null; try { stored = localStorage.getItem('lang'); } catch (e) {}
     if (stored && langs().indexOf(stored) > -1) return stored;
     var nav = (navigator.languages || [navigator.language || '']).map(function (l) { return l.slice(0, 2).toLowerCase(); });
     for (var i = 0; i < nav.length; i++) if (langs().indexOf(nav[i]) > -1) return nav[i];
@@ -110,6 +110,7 @@
       '<p class="label">' + esc(c.label || 'newsletter') + '</p>' +
       (c.title ? '<h2>' + esc(c.title) + '</h2>' : '') +
       (c.text ? '<div class="prose">' + md.render(c.text) + '</div>' : '') + form +
+      (c.pitch ? '<p class="pitch">' + md.inline(c.pitch) + '</p>' : '') +
       (c.link ? '<p><a class="more" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.linkLabel || c.link) + ' →</a></p>' : '') +
       '</section>';
   }
@@ -123,7 +124,7 @@
       s.async = true;
       s.setAttribute('data-site', el.getAttribute('data-site'));
       s.setAttribute('data-locale', el.getAttribute('data-locale'));
-      s.setAttribute('data-button-color', n.buttonColor || '#222222');
+      s.setAttribute('data-button-color', site.theme === 'magazine' ? (n.accentButtonColor || '#8A2E2B') : (n.buttonColor || '#222222'));
       s.setAttribute('data-button-text-color', n.buttonTextColor || '#FFFFFF');
       // if the script is blocked (ad blocker, strict embed), fall back to a plain link
       s.onerror = function () {
@@ -162,6 +163,7 @@
   }
 
   function home(lang) {
+    if (site.theme === 'magazine') return homeMagazine(lang);
     var c = t(lang);
     var latest = postsFor(lang).slice(0, c.latestCount || 5);
     var html = '<section class="hero">' +
@@ -183,6 +185,38 @@
     }
     html += newsletterBlock(lang);
     (c.sections || []).forEach(function (s) { if (s.position === 'bottom') html += sectionBlock(s); });
+    return html;
+  }
+
+  /* ---- "magazine" layout: big portrait hero, newsletter band, cards, topics ---- */
+  function topicsOf(lang) {
+    var count = {};
+    postsFor(lang).forEach(function (p) { (p.tags || []).forEach(function (t) { count[t] = (count[t] || 0) + 1; }); });
+    return Object.keys(count).sort().map(function (t) { return [t, count[t]]; });
+  }
+  function homeMagazine(lang) {
+    var c = t(lang), latest = postsFor(lang).slice(0, c.latestCount || 5);
+    var html = '<section class="m-hero"><div class="m-hero-text">' +
+      '<h1>' + md.inline(c.hello || c.tagline || site.name) + '</h1>' +
+      (c.intro ? '<div class="prose lead">' + md.render(c.intro) + '</div>' : '') +
+      '</div>' + (site.photoWide || site.photo ? '<figure class="m-photo"><img src="' + esc(site.photoWide || site.photo) + '" alt="' + esc(site.name) + '"></figure>' : '') +
+      '</section>';
+    html += '<div class="m-band">' + newsletterBlock(lang) + '</div>';
+    (c.sections || []).forEach(function (s) {
+      html += '<section class="m-cards" id="' + esc(s.id || '') + '"><p class="label">' + esc(s.title) + '</p>' +
+        (s.body ? '<div class="prose">' + md.render(s.body) + '</div>' : '') +
+        '<div class="m-grid">' + (s.items || []).map(function (it) {
+          var inner = (it.meta ? '<p class="m-meta">' + esc(it.meta) + '</p>' : '') + '<h3>' + esc(it.title) + '</h3>' +
+            (it.text ? '<p class="m-text">' + md.inline(it.text) + '</p>' : '') + (it.url ? '<span class="m-go">→</span>' : '');
+          return it.url ? '<a class="m-card" href="' + esc(it.url) + '"' + (/^https?:/.test(it.url) ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>'
+                        : '<div class="m-card">' + inner + '</div>';
+        }).join('') + '</div></section>';
+    });
+    html += '<section class="m-posts"><p class="label">' + esc(c.labels.latest) + '</p>' + postList(lang, latest) +
+      (latest.length ? '<p><a class="more" href="' + link(lang, 'blog') + '">' + esc(c.labels.allPosts) + ' →</a></p>' : '') + '</section>';
+    var topics = topicsOf(lang);
+    if (topics.length) html += '<section class="m-topics"><p class="label">' + esc(c.labels.topics || 'topics') + '</p><div class="m-tags">' +
+      topics.map(function (tc) { return '<a href="' + link(lang, 'blog') + '" data-tag="' + esc(tc[0]) + '">' + esc(tc[0]) + ' <span>(' + tc[1] + ')</span></a>'; }).join('') + '</div></section>';
     return html;
   }
 
@@ -246,7 +280,8 @@
   function route() {
     var r = parseRoute();
     if (!r) return;
-    localStorage.setItem('lang', r.lang);
+    try { localStorage.setItem('lang', r.lang); } catch (e) {}
+    document.body.className = 'theme-' + (site.theme || 'minimal');
     renderChrome(r.lang);
     var p = r.parts, html, key = '';
     if (!p.length) html = home(r.lang);

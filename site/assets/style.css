@@ -127,3 +127,77 @@ h3 { font-weight: 500; font-size: 18px; margin: 32px 0 8px; }
 
 .ghost-signup { max-width: 440px; min-height: 58px; margin-top: 8px; }
 .hero .prose p { margin-bottom: .9em; }
+
+/* ============ Layout "magazine" – in the spirit of tim.blog ============
+   big portrait hero, newsletter band, bold sans headlines, serif reading text.
+   Switch in the editor: Allgemein → theme = magazine                       */
+.theme-magazine {
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --accent: #8a2e2b;            /* the vest */
+  --lake: #5d6f7e;              /* the water */
+  --w: 1120px;
+  font-family: var(--serif); font-weight: 400; font-size: 18px;
+}
+.theme-magazine .site-header { max-width: var(--w); padding: 22px 24px; border-bottom: 1px solid var(--line); }
+.theme-magazine .brand, .theme-magazine .nav a, .theme-magazine .lang a, .theme-magazine .label,
+.theme-magazine .btn, .theme-magazine .more, .theme-magazine .post-date, .theme-magazine .footer-meta, .theme-magazine .item-meta {
+  font-family: var(--font); text-transform: none; letter-spacing: 0;
+}
+.theme-magazine .brand { font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+.theme-magazine .nav a { font-weight: 600; font-size: 15px; color: var(--fg); }
+.theme-magazine .nav a:hover, .theme-magazine .nav a.active { color: var(--accent); }
+.theme-magazine .label { font-weight: 700; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.theme-magazine h1, .theme-magazine h2, .theme-magazine h3 { font-family: var(--font); font-weight: 800; letter-spacing: -.025em; }
+.theme-magazine h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.02; margin-bottom: 24px; }
+.theme-magazine a { border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.theme-magazine a:hover { border-color: var(--accent); }
+.theme-magazine .btn { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; border-radius: 4px; }
+
+.m-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; padding: 56px 0 64px; }
+.m-hero .lead { font-size: 19px; }
+.m-hero .lead p { margin-bottom: .8em; }
+.m-photo { margin: 0; }
+.m-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+
+.m-band { background: #151515; color: #f1efe9; margin: 0 calc(50% - 50vw); padding: 0 calc(50vw - 50%); }
+.m-band .newsletter { border: 0; padding: 56px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 56px; align-items: center; }
+.m-band .newsletter > * { grid-column: 1; margin-bottom: 0; }
+.m-band .newsletter .label { grid-row: 1; }
+.m-band .newsletter h2 { grid-row: 2; }
+.m-band .newsletter .prose { grid-row: 3; }
+.m-band .newsletter > p:last-child { grid-row: 4; }
+.m-band .newsletter .ghost-signup, .m-band .newsletter .signup { grid-column: 2; grid-row: 2 / 4; align-self: end; max-width: none; margin: 0; }
+.m-band .newsletter .pitch { grid-column: 2; grid-row: 4; align-self: start; }
+.m-band .newsletter .more { margin-top: 4px; }
+.m-band .newsletter h2 { font-size: clamp(30px, 4vw, 44px); margin: 0 0 8px; color: #fff; }
+.m-band .label { color: #e0a39f; }
+.m-band .prose, .m-band .pitch { color: #cfccc4; }
+.m-band .pitch { font-size: 14px; font-family: var(--font); margin: 0; }
+.m-band .more { color: #cfccc4; }
+.m-band a { border-bottom-color: #555; }
+
+.m-cards, .m-posts, .m-topics { padding: 64px 0 8px; }
+.m-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.m-card { display: flex; flex-direction: column; gap: 6px; padding: 24px; border: 1px solid var(--line); border-radius: 4px; position: relative;
+  min-height: 190px; transition: border-color .2s, transform .2s; }
+a.m-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.m-card h3 { margin: 0; font-size: 24px; line-height: 1.15; }
+.m-meta { margin: 0; font-family: var(--font); font-size: 13px; font-weight: 700; color: var(--lake); text-transform: uppercase; letter-spacing: .06em; }
+.m-text { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.m-go { margin-top: auto; padding-top: 10px; color: var(--accent); font-family: var(--font); font-weight: 700; font-size: 20px; }
+.m-posts .post-title { font-family: var(--font); font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
+.m-tags { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.m-tags a { border: 0; font-family: var(--font); font-weight: 600; }
+.m-tags span { color: var(--muted); font-weight: 400; }
+.theme-magazine .page { max-width: 720px; margin: 0 auto; }
+.theme-magazine .site-footer { max-width: var(--w); }
+
+@media (prefers-color-scheme: dark) { .m-band { background: #000; } .theme-magazine { --accent: #d0716b; } }
+@media (max-width: 820px) {
+  .m-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 28px; }
+  .m-photo { order: -1; }
+  .m-band .newsletter { grid-template-columns: minmax(0, 1fr); }
+  .m-band .newsletter > *, .m-band .newsletter > p:last-child, .m-band .newsletter .label, .m-band .newsletter h2, .m-band .newsletter .prose,
+  .m-band .newsletter .ghost-signup, .m-band .newsletter .signup, .m-band .newsletter .pitch { grid-column: 1; grid-row: auto; }
+  .m-band .newsletter .ghost-signup { margin-top: 12px; }
+}
