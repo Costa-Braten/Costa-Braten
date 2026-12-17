@@ -102,14 +102,12 @@
       return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>';
     });
     if (site.email) social.unshift('<a href="' + mailto(L.mailHello) + '">' + esc(L.contact || L.email || 'E-Mail') + '</a>');
-    var gb = (c.pages || []).filter(function (p) { return p.guestbook; })[0];
-    if (gb) social.splice(1, 0, '<a href="' + link(lang, gb.slug) + '">' + esc(gb.title) + '</a>');
+    // one quiet line: contact, legal pages, copyright
     document.getElementById('footer').innerHTML =
-      '<div class="footer-links">' + social.join('') + '</div>' +
-      '<div class="footer-meta"><span>© ' + new Date().getFullYear() + ' ' + esc(site.name) + '</span>' +
+      '<div class="footer-meta">' + social.join('') +
       (c.pages || []).filter(function (p) { return p.legal; }).map(function (p) {
         return '<a href="' + link(lang, p.slug) + '">' + esc(p.title) + '</a>';
-      }).join('') +
+      }).join('') + '<span>© ' + new Date().getFullYear() + ' ' + esc(site.name) + '</span>' +
       (c.footer ? '<span>' + md.inline(c.footer) + '</span>' : '') + '</div>';
   }
 
@@ -259,6 +257,8 @@
       '</div>' + (site.photoWide || site.photo ? '<figure class="m-photo"><img src="' + esc(site.photoWide || site.photo) + '" alt="' + esc(site.name) + '"></figure>' : '') +
       '</section>';
     html += '<div class="m-band">' + newsletterBlock(lang) + '</div>';
+    var gbp = (c.pages || []).filter(function (x) { return x.guestbook; })[0];
+    if (gbp) html += '<section class="home-gb"><h2>' + esc(gbp.heading || gbp.title) + '</h2>' + guestbook(lang, gbp) + '</section>';
     (c.sections || []).forEach(function (s) {
       if (s.hidden) return;
       html += '<section class="m-cards" id="' + esc(s.id || '') + '"><p class="label">' + esc(s.title) + '</p>' +
@@ -349,7 +349,7 @@
     var grow = function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; f.classList.toggle('has-text', !!ta.value.trim()); };
     ta.addEventListener('input', grow);
     ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); f.requestSubmit(); } });
-    setTimeout(function () { ta.focus(); }, 300);
+    if (!f.closest('.home-gb')) setTimeout(function () { ta.focus(); }, 300);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!ta.value.trim()) { ta.focus(); return; }

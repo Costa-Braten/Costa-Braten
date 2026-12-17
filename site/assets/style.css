@@ -336,3 +336,10 @@ body.bg-black { --bg: #000; --fg: #f2f0ea; --muted: #8e8c86; --soft: #4a4945; --
 .guestbook li { border: 0; padding: 0 0 30px; }
 .gb-text { margin: 0; font-size: 18px; }
 .gb-meta { margin: 6px 0 0; font-size: 14px; }
+
+/* guestbook on the home page, under Playful Passage */
+.home-gb { padding: 8px 0 56px; }
+.home-gb h2 { font-size: clamp(30px, 4vw, 44px); margin: 0; color: #fff; }
+.home-gb .gb-write { margin-top: 18px; }
+.home-gb .guestbook { margin-top: 40px; }
+.site-footer .footer-links:empty { display: none; }
