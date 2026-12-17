@@ -16,7 +16,10 @@
     body: 'Text (Markdown)', inNav: 'Im Menü zeigen', sections: 'Abschnitte (Startseite)', id: 'Anker-ID', items: 'Einträge',
     meta: 'Zusatz rechts (z. B. Jahr)', text: 'Text', position: 'Position (top | bottom)', labels: 'UI-Texte', footer: 'Footer-Text',
     placeholder: 'Platzhalter', button: 'Button-Text', blogTitle: 'Blog-Überschrift', blogIntro: 'Blog-Einleitung (Markdown)',
-    latestCount: 'Anzahl neuester Beiträge', theme: 'Layout (minimal-steel-deluxe | minimal)', logo: 'Logo (Pfad oder URL, optional)', photoWide: 'Großes Foto (Layout Minimal Steel Deluxe)', hello: 'Begrüßung (Layout Minimal Steel Deluxe)', pitch: 'Kleingedrucktes unter dem Formular', topics: 'Themen-Überschrift', site: 'Ghost-Adresse', legacyAnchors: 'Alte Carrd-Anker → neue Route', value: 'Wert'
+    latestCount: 'Anzahl neuester Beiträge', theme: 'Layout (minimal-steel-deluxe | minimal)', logo: 'Logo (Pfad oder URL, optional)', photoWide: 'Großes Foto (Layout Minimal Steel Deluxe)', hello: 'Begrüßung (Layout Minimal Steel Deluxe)', pitch: 'Kleingedrucktes unter dem Formular', topics: 'Themen-Überschrift', site: 'Ghost-Adresse', legacyAnchors: 'Alte Carrd-Anker → neue Route', value: 'Wert',
+    hidden: 'Ausblenden', showLatest: 'Neueste Texte auf der Startseite zeigen', guestbook: 'Gästebuch-Einträge (Seite: Gästebuch)', date: 'Datum (JJJJ-MM-TT)',
+    buttonUrl: 'Button-Link', archiveLabel: 'Link zum Archiv (Text)', contact: 'Kontakt-Link', mailHello: 'Betreff Kontakt-Mail', mailGuestbook: 'Betreff Gästebuch-Mail',
+    guestbookEmpty: 'Text, wenn das Gästebuch leer ist', original: 'Hinweis „zuerst erschienen bei“'
   };
   var LONG = /^(intro|body|text|blogIntro|description|footer)$/;
 
