@@ -91,3 +91,11 @@ textarea::selection { background: rgba(25,166,247,.3); }
 #ph-canvas.drawing { cursor: crosshair; }
 #ph-shape.on { color: var(--accent); }
 .ph-zoom input#ph-soft { width: 110px; }
+
+/* approve a guestbook entry */
+.gbask { max-width: 720px; margin: 0 auto; padding: 14vh 28px 0; }
+.gbask:not([hidden]) + .stage { padding-top: 6vh; }
+.gbask .gb-q { font-size: 20px; line-height: 1.6; margin: 0; color: var(--ink); white-space: pre-wrap; }
+.gbask .gb-w { color: var(--dim); margin: 8px 0 22px; }
+.gbask button { background: none; border: 0; padding: 4px 0; margin-right: 22px; cursor: pointer; font: inherit; color: var(--dim); }
+#gb-yes { color: var(--accent); } #gb-yes:disabled { color: var(--dim); cursor: default; }

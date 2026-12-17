@@ -428,6 +428,27 @@
   });
   $('#photo').addEventListener('click', phOpen);
 
+  /* ---------- guestbook: approve an entry from the mail link ---------- */
+  function gbInvite() {
+    var m = location.hash.match(/gb=([^&]+)/);
+    if (!m) return;
+    var e; try { e = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); } catch (x) { return; }
+    history.replaceState(null, '', location.pathname);
+    cur.doc = 'guestbook'; show();
+    var box = $('#gbask');
+    box.querySelector('.gb-q').textContent = e.t;
+    box.querySelector('.gb-w').textContent = e.n + ' · ' + e.d;
+    box.hidden = false;
+    var already = (site.guestbook || []).some(function (g) { return g.name === e.n && g.text === e.t; });
+    $('#gb-yes').textContent = already ? 'Schon freigeschaltet' : 'Freischalten';
+    $('#gb-yes').disabled = already;
+    $('#gb-yes').onclick = function () {
+      site.guestbook = [{ name: e.n, date: e.d, text: e.t }].concat(site.guestbook || []);
+      box.hidden = true; show(); save();
+    };
+    $('#gb-no').onclick = function () { box.hidden = true; };
+  }
+
   /* ---------- start ---------- */
   function start() {
     $('#login').hidden = true;
@@ -439,6 +460,7 @@
       try { var p = JSON.parse(localStorage.getItem('ed.pos')); if (p && DOCS[p.doc]) cur = p; } catch (e) {}
       $('#app').hidden = false;
       show(); ta.focus();
+      gbInvite();
       if (demo) status('Demo: Änderungen werden nicht gespeichert');
     }).catch(function (e) {
       try { localStorage.removeItem('ed.token'); } catch (x) {}
