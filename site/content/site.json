@@ -99,7 +99,7 @@
           "heading": "Schreib einfach ein Hallo.",
           "inNav": false,
           "newsletter": false,
-          "body": "Neue Menschen kennenzulernen ist mir eine Freude!\n\n- E-Mail: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Psychologische Beratung (online oder offline im Raum Rosenheim): [bwggrn.de](https://bwggrn.de)\n- Spiele: [playtipus.games](https://playtipus.games)\n- Ort: [Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+          "body": "Neue Menschen kennenzulernen ist mir eine Freude!\n\nE-Mail: [hello@danielstofft.com](mailto:hello@danielstofft.com)\nPsychologische Beratung (online oder offline im Raum Rosenheim): [bwggrn.de](https://bwggrn.de)\nSpiele: [playtipus.games](https://playtipus.games)\nOrt: [Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
         },
         {
           "slug": "gaestebuch",
@@ -108,7 +108,7 @@
           "label": "",
           "inNav": false,
           "guestbook": true,
-          "body": "Schön, dass du vorbeischaust. Hinterlass mir ein paar Zeilen – ich freue mich über jeden Gruß und trage ihn hier ein.",
+          "body": "Schön, dass du vorbeischaust. Hinterlass mir ein paar Zeilen. Ich freue mich über jeden Gruß und trage ihn hier ein.",
           "button": "Ins Gästebuch schreiben"
         },
         {
@@ -127,11 +127,11 @@
           "label": "",
           "inNav": false,
           "legal": true,
-          "body": "Diese Seite ist bewusst schlicht gehalten: keine Cookies, kein Tracking, keine Analyse-Tools, keine Werbung.\n\n## Verantwortlicher\n\nDaniel Geronimo Stofft, Asamstr. 5, 83026 Rosenheim, Deutschland\nE-Mail: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n\n## Hosting\n\nDie Seite wird über **GitHub Pages** ausgeliefert (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Angaben zu deinem Browser, um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist mein berechtigtes Interesse an einem sicheren und stabilen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist unter dem EU-US Data Privacy Framework zertifiziert. Mehr dazu: [GitHub Privacy Statement](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).\n\n## Schriften\n\nDie Schriften werden von **Bunny Fonts** geladen (BunnyWay d.o.o., Cesta komandanta Staneta 4A, 1215 Medvode, Slowenien). Dabei wird deine IP-Adresse an Server in der EU übertragen; Bunny Fonts setzt nach eigenen Angaben keine Cookies und speichert keine IP-Adressen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (einheitliche, gut lesbare Darstellung).\n\n## Bilder in den Playful-Passage-Ausgaben\n\nDie Bilder in den Newsletter-Ausgaben werden vom Speicher der Newsletter-Plattform **Ghost** geladen (storage.ghost.io, Ghost Foundation). Dabei wird deine IP-Adresse an deren Server übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.\n\n## Lokaler Speicher im Browser\n\nDeine gewählte Sprache wird im lokalen Speicher deines Browsers (localStorage) abgelegt, damit die Seite sie beim nächsten Besuch wieder zeigt. Diese Angabe verlässt dein Gerät nicht und lässt sich jederzeit über die Browser-Einstellungen löschen (§ 25 Abs. 2 Nr. 2 TDDDG).\n\n## Kontakt per E-Mail und Gästebuch\n\nWenn du mir schreibst, verarbeite ich deine E-Mail-Adresse und deine Nachricht, um zu antworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Einen Gästebuch-Eintrag veröffentliche ich nur, wenn du ihn ausdrücklich dafür schickst, und nur mit dem Namen, den du dafür angibst (Art. 6 Abs. 1 lit. a DSGVO). Schreib mir, wenn ich ihn wieder entfernen soll.\n\n## Newsletter\n\nDie Anmeldung zur Playful Passage läuft nicht über diese Seite, sondern direkt bei [Playtipus Games](https://www.playtipus.games) (Ghost) bzw. [Substack](https://playfulpassage.substack.com). Dort gelten die jeweiligen Datenschutzhinweise.\n\n## Externe Links\n\nLinks zu anderen Seiten (z. B. YouTube, Substack, Playtipus) öffnen erst beim Anklicken. Erst dann gelten die Datenschutzbestimmungen der jeweiligen Anbieter.\n\n## Deine Rechte\n\nDu hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Eine Einwilligung kannst du jederzeit widerrufen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.\n\nStand: Dezember 2026"
+          "body": "Diese Seite ist bewusst schlicht gehalten: keine Cookies, kein Tracking, keine Analyse-Tools, keine Werbung.\n\n## Verantwortlicher\n\nDaniel Geronimo Stofft, Asamstr. 5, 83026 Rosenheim, Deutschland\nE-Mail: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n\n## Hosting\n\nDie Seite wird über **GitHub Pages** ausgeliefert (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Angaben zu deinem Browser, um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist mein berechtigtes Interesse an einem sicheren und stabilen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist unter dem EU-US Data Privacy Framework zertifiziert. Mehr dazu: [GitHub Privacy Statement](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).\n\n## Schriften\n\nDie Schriften werden von **Bunny Fonts** geladen (BunnyWay d.o.o., Cesta komandanta Staneta 4A, 1215 Medvode, Slowenien). Dabei wird deine IP-Adresse an Server in der EU übertragen; Bunny Fonts setzt nach eigenen Angaben keine Cookies und speichert keine IP-Adressen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (einheitliche, gut lesbare Darstellung).\n\n## Bilder in den Playful-Passage-Ausgaben\n\nDie Bilder in den Newsletter-Ausgaben werden vom Speicher der Newsletter-Plattform **Ghost** geladen (storage.ghost.io, Ghost Foundation). Dabei wird deine IP-Adresse an deren Server übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.\n\n## Lokaler Speicher im Browser\n\nDeine gewählte Sprache wird im lokalen Speicher deines Browsers (localStorage) abgelegt, damit die Seite sie beim nächsten Besuch wieder zeigt. Diese Angabe verlässt dein Gerät nicht und lässt sich jederzeit über die Browser-Einstellungen löschen (§ 25 Abs. 2 Nr. 2 TDDDG).\n\n## Kontakt per E-Mail und Gästebuch\n\nWenn du mir schreibst, verarbeite ich deine E-Mail-Adresse und deine Nachricht, um zu antworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Einen Gästebuch-Eintrag veröffentliche ich nur, wenn du ihn ausdrücklich dafür schickst, und nur mit dem Namen, den du dafür angibst (Art. 6 Abs. 1 lit. a DSGVO). Schreib mir, wenn ich ihn wieder entfernen soll.\n\n## Newsletter\n\nDie Anmeldung zur Playful Passage läuft nicht über diese Seite, sondern direkt bei [Playtipus Games](https://www.playtipus.games) (Ghost) bzw. [Substack](https://playfulpassage.substack.com). Dort gelten die jeweiligen Datenschutzhinweise.\n\n## Externe Links\n\nLinks zu anderen Seiten (z. B. YouTube, Substack, Playtipus) öffnen erst beim Anklicken. Erst dann gelten die Datenschutzbestimmungen der jeweiligen Anbieter.\n\n## Deine Rechte\n\nDu hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Eine Einwilligung kannst du jederzeit widerrufen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.\n\nStand: Dezember 2026"
         }
       ],
       "blogTitle": "Alle Ausgaben",
-      "blogIntro": "Die Playful Passage zum Nachlesen – auf Deutsch.",
+      "blogIntro": "Die Playful Passage zum Nachlesen, auf Deutsch.",
       "latestCount": 5,
       "footer": "",
       "labels": {
@@ -157,7 +157,7 @@
       "kicker": "",
       "hello": "Hi, I'm Daniel.",
       "tagline": "Daniel Geronimo Stofft",
-      "intro": "I design [games](https://playtipus.games), work as a systemic [psychotherapist](https://bwggrn.de), experiment with [podcasting](https://www.youtube.com/@derspringende), and love to improvise.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9), Germany, is my home town and current place of residence.\n\nPsychological [Counseling](https://bwggrn.de) – online and offline in Rosenheim.\n\nIt is a pleasure for me to connect with new people. So just write me a [hello](mailto:hello@danielstofft.com).",
+      "intro": "I design [games](https://playtipus.games), work as a systemic [psychotherapist](https://bwggrn.de), experiment with [podcasting](https://www.youtube.com/@derspringende), and love to improvise.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9), Germany, is my home town and current place of residence.\n\nPsychological [Counseling](https://bwggrn.de), online and offline in Rosenheim.\n\nIt is a pleasure for me to connect with new people. So just write me a [hello](mailto:hello@danielstofft.com).",
       "cta": [],
       "nav": {
         "blog": ""
@@ -208,7 +208,7 @@
           "heading": "Just write me a hello.",
           "inNav": false,
           "newsletter": false,
-          "body": "It is a pleasure for me to connect with new people.\n\n- Email: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Psychological counseling (online and offline in Rosenheim): [bwggrn.de](https://bwggrn.de)\n- Games: [playtipus.games](https://playtipus.games)\n- Location: [Rosenheim, Germany](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+          "body": "It is a pleasure for me to connect with new people.\n\nEmail: [hello@danielstofft.com](mailto:hello@danielstofft.com)\nPsychological counseling (online and offline in Rosenheim): [bwggrn.de](https://bwggrn.de)\nGames: [playtipus.games](https://playtipus.games)\nLocation: [Rosenheim, Germany](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
         },
         {
           "slug": "guestbook",
@@ -217,7 +217,7 @@
           "label": "",
           "inNav": false,
           "guestbook": true,
-          "body": "Nice of you to stop by. Leave me a few lines – I enjoy every hello and will add it here.",
+          "body": "Nice of you to stop by. Leave me a few lines. I enjoy every hello and will add it here.",
           "button": "Sign the guestbook"
         },
         {
@@ -236,11 +236,11 @@
           "label": "",
           "inNav": false,
           "legal": true,
-          "body": "This site is deliberately simple: no cookies, no tracking, no analytics, no ads.\n\n- **Controller:** Daniel Geronimo Stofft, Asamstr. 5, 83026 Rosenheim, Germany, [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- **Hosting:** GitHub Pages (GitHub Inc., USA) processes technically necessary data such as your IP address to deliver the site (Art. 6 (1)(f) GDPR; GitHub is certified under the EU-US Data Privacy Framework).\n- **Fonts:** loaded from Bunny Fonts (BunnyWay d.o.o., Slovenia, EU); your IP address is transmitted, no cookies are set.\n- **Images in Playful Passage issues** are loaded from storage.ghost.io (Ghost Foundation); your IP address is transmitted.\n- **Local storage:** your chosen language is kept in your browser's localStorage and never leaves your device.\n- **Email and guestbook:** if you write to me, I use your address and message to reply. A guestbook entry is published only if you send it for that purpose, under the name you give.\n- **Newsletter:** sign-up happens on Playtipus Games (Ghost) or Substack, not on this site.\n- **Your rights:** access, rectification, erasure, restriction, portability, objection (Art. 15–21 GDPR) and a complaint to a supervisory authority, e.g. the Bavarian BayLDA.\n\nThe German version of this page is the legally binding one. Last updated: December 2026"
+          "body": "This site is deliberately simple: no cookies, no tracking, no analytics, no ads.\n\n**Controller:** Daniel Geronimo Stofft, Asamstr. 5, 83026 Rosenheim, Germany, [hello@danielstofft.com](mailto:hello@danielstofft.com)\n\n**Hosting:** GitHub Pages (GitHub Inc., USA) processes technically necessary data such as your IP address to deliver the site (Art. 6 (1)(f) GDPR; GitHub is certified under the EU-US Data Privacy Framework).\n\n**Fonts:** loaded from Bunny Fonts (BunnyWay d.o.o., Slovenia, EU); your IP address is transmitted, no cookies are set.\n\n**Images in Playful Passage issues** are loaded from storage.ghost.io (Ghost Foundation); your IP address is transmitted.\n**Local storage:** your chosen language is kept in your browser's localStorage and never leaves your device.\n\n**Email and guestbook:** if you write to me, I use your address and message to reply. A guestbook entry is published only if you send it for that purpose, under the name you give.\n\n**Newsletter:** sign-up happens on Playtipus Games (Ghost) or Substack, not on this site.\n\n**Your rights:** access, rectification, erasure, restriction, portability, objection (Art. 15 to 21 GDPR) and a complaint to a supervisory authority, e.g. the Bavarian BayLDA.\n\nThe German version of this page is the legally binding one. Last updated: December 2026"
         }
       ],
       "blogTitle": "All issues",
-      "blogIntro": "Playful Passage to read here – in English.",
+      "blogIntro": "Playful Passage to read here, in English.",
       "latestCount": 5,
       "footer": "",
       "labels": {
@@ -317,7 +317,7 @@
           "heading": "Escríbeme un hola.",
           "inNav": false,
           "newsletter": false,
-          "body": "Conocer gente nueva es un placer para mí.\n\n- Correo: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Asesoramiento psicológico y coaching (en línea o en persona en Rosenheim): [bwggrn.de](https://bwggrn.de)\n- Juegos: [playtipus.games](https://playtipus.games)\n- Lugar: [Rosenheim (Alemania)](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+          "body": "Conocer gente nueva es un placer para mí.\n\nCorreo: [hello@danielstofft.com](mailto:hello@danielstofft.com)\nAsesoramiento psicológico y coaching (en línea o en persona en Rosenheim): [bwggrn.de](https://bwggrn.de)\nJuegos: [playtipus.games](https://playtipus.games)\nLugar: [Rosenheim (Alemania)](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
         },
         {
           "slug": "libro-de-visitas",
@@ -345,7 +345,7 @@
           "label": "",
           "inNav": false,
           "legal": true,
-          "body": "This site is deliberately simple: no cookies, no tracking, no analytics, no ads.\n\n- **Controller:** Daniel Geronimo Stofft, Asamstr. 5, 83026 Rosenheim, Germany, [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- **Hosting:** GitHub Pages (GitHub Inc., USA) processes technically necessary data such as your IP address to deliver the site (Art. 6 (1)(f) GDPR; GitHub is certified under the EU-US Data Privacy Framework).\n- **Fonts:** loaded from Bunny Fonts (BunnyWay d.o.o., Slovenia, EU); your IP address is transmitted, no cookies are set.\n- **Images in Playful Passage issues** are loaded from storage.ghost.io (Ghost Foundation); your IP address is transmitted.\n- **Local storage:** your chosen language is kept in your browser's localStorage and never leaves your device.\n- **Email and guestbook:** if you write to me, I use your address and message to reply. A guestbook entry is published only if you send it for that purpose, under the name you give.\n- **Newsletter:** sign-up happens on Playtipus Games (Ghost) or Substack, not on this site.\n- **Your rights:** access, rectification, erasure, restriction, portability, objection (Art. 15–21 GDPR) and a complaint to a supervisory authority, e.g. the Bavarian BayLDA.\n\nThe German version of this page is the legally binding one. Last updated: December 2026"
+          "body": "This site is deliberately simple: no cookies, no tracking, no analytics, no ads.\n\n**Controller:** Daniel Geronimo Stofft, Asamstr. 5, 83026 Rosenheim, Germany, [hello@danielstofft.com](mailto:hello@danielstofft.com)\n\n**Hosting:** GitHub Pages (GitHub Inc., USA) processes technically necessary data such as your IP address to deliver the site (Art. 6 (1)(f) GDPR; GitHub is certified under the EU-US Data Privacy Framework).\n\n**Fonts:** loaded from Bunny Fonts (BunnyWay d.o.o., Slovenia, EU); your IP address is transmitted, no cookies are set.\n\n**Images in Playful Passage issues** are loaded from storage.ghost.io (Ghost Foundation); your IP address is transmitted.\n**Local storage:** your chosen language is kept in your browser's localStorage and never leaves your device.\n\n**Email and guestbook:** if you write to me, I use your address and message to reply. A guestbook entry is published only if you send it for that purpose, under the name you give.\n\n**Newsletter:** sign-up happens on Playtipus Games (Ghost) or Substack, not on this site.\n\n**Your rights:** access, rectification, erasure, restriction, portability, objection (Art. 15 to 21 GDPR) and a complaint to a supervisory authority, e.g. the Bavarian BayLDA.\n\nThe German version of this page is the legally binding one. Last updated: December 2026"
         }
       ],
       "blogTitle": "Todas las ediciones",
@@ -426,7 +426,7 @@
           "heading": "Écris-moi simplement un bonjour.",
           "inNav": false,
           "newsletter": false,
-          "body": "Rencontrer de nouvelles personnes est un plaisir pour moi.\n\n- E-mail : [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Conseil psychologique et coaching (en ligne ou en présentiel à Rosenheim) : [bwggrn.de](https://bwggrn.de)\n- Jeux : [playtipus.games](https://playtipus.games)\n- Lieu : [Rosenheim (Allemagne)](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+          "body": "Rencontrer de nouvelles personnes est un plaisir pour moi.\n\nE-mail : [hello@danielstofft.com](mailto:hello@danielstofft.com)\nConseil psychologique et coaching (en ligne ou en présentiel à Rosenheim) : [bwggrn.de](https://bwggrn.de)\nJeux : [playtipus.games](https://playtipus.games)\nLieu : [Rosenheim (Allemagne)](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
         },
         {
           "slug": "livre-d-or",
@@ -454,7 +454,7 @@
           "label": "",
           "inNav": false,
           "legal": true,
-          "body": "This site is deliberately simple: no cookies, no tracking, no analytics, no ads.\n\n- **Controller:** Daniel Geronimo Stofft, Asamstr. 5, 83026 Rosenheim, Germany, [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- **Hosting:** GitHub Pages (GitHub Inc., USA) processes technically necessary data such as your IP address to deliver the site (Art. 6 (1)(f) GDPR; GitHub is certified under the EU-US Data Privacy Framework).\n- **Fonts:** loaded from Bunny Fonts (BunnyWay d.o.o., Slovenia, EU); your IP address is transmitted, no cookies are set.\n- **Images in Playful Passage issues** are loaded from storage.ghost.io (Ghost Foundation); your IP address is transmitted.\n- **Local storage:** your chosen language is kept in your browser's localStorage and never leaves your device.\n- **Email and guestbook:** if you write to me, I use your address and message to reply. A guestbook entry is published only if you send it for that purpose, under the name you give.\n- **Newsletter:** sign-up happens on Playtipus Games (Ghost) or Substack, not on this site.\n- **Your rights:** access, rectification, erasure, restriction, portability, objection (Art. 15–21 GDPR) and a complaint to a supervisory authority, e.g. the Bavarian BayLDA.\n\nThe German version of this page is the legally binding one. Last updated: December 2026"
+          "body": "This site is deliberately simple: no cookies, no tracking, no analytics, no ads.\n\n**Controller:** Daniel Geronimo Stofft, Asamstr. 5, 83026 Rosenheim, Germany, [hello@danielstofft.com](mailto:hello@danielstofft.com)\n\n**Hosting:** GitHub Pages (GitHub Inc., USA) processes technically necessary data such as your IP address to deliver the site (Art. 6 (1)(f) GDPR; GitHub is certified under the EU-US Data Privacy Framework).\n\n**Fonts:** loaded from Bunny Fonts (BunnyWay d.o.o., Slovenia, EU); your IP address is transmitted, no cookies are set.\n\n**Images in Playful Passage issues** are loaded from storage.ghost.io (Ghost Foundation); your IP address is transmitted.\n**Local storage:** your chosen language is kept in your browser's localStorage and never leaves your device.\n\n**Email and guestbook:** if you write to me, I use your address and message to reply. A guestbook entry is published only if you send it for that purpose, under the name you give.\n\n**Newsletter:** sign-up happens on Playtipus Games (Ghost) or Substack, not on this site.\n\n**Your rights:** access, rectification, erasure, restriction, portability, objection (Art. 15 to 21 GDPR) and a complaint to a supervisory authority, e.g. the Bavarian BayLDA.\n\nThe German version of this page is the legally binding one. Last updated: December 2026"
         }
       ],
       "blogTitle": "Tous les numéros",
