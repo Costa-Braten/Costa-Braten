@@ -3,8 +3,11 @@ name: Deploy website to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "scripts/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
+  schedule:
+    # daily: pick up new Playful Passage issues from Ghost
+    - cron: "17 5 * * *"
 
 permissions:
   contents: read
@@ -25,7 +28,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate JSON content
         run: |
-          python3 -c "import json; json.load(open('site/content/site.json')); json.load(open('site/content/posts.json'))"
+          python3 -c "import json; json.load(open('site/content/site.json')); json.load(open('site/content/posts.json')); json.load(open('site/content/passage.json'))"
+      - name: Import Playful Passage issues (keeps the committed copy if Ghost is unreachable)
+        run: python3 scripts/import_passage.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

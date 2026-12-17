@@ -250,7 +250,10 @@
       '<p class="post-meta">' + esc(fmtDate(p.date, lang)) +
       (p.tags && p.tags.length ? ' · ' + p.tags.map(esc).join(', ') : '') + '</p>' +
       (p.cover ? '<img class="cover" src="' + esc(p.cover) + '" alt="">' : '') +
-      '<div class="prose">' + md.render(p.body) + '</div></article>' + newsletterBlock(lang);
+      '<div class="prose">' + (p.html ? p.html : md.render(p.body)) + '</div>' +
+      (p.source ? '<p class="post-source">' + esc(c.labels.original || 'Original') + ': <a href="' + esc(p.source) +
+        '" target="_blank" rel="noopener">' + esc(p.source.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></p>' : '') +
+      '</article>' + newsletterBlock(lang);
   }
 
   function page(lang, slug) {
@@ -274,7 +277,7 @@
     input.addEventListener('input', function () {
       var q = input.value.trim().toLowerCase();
       var list = postsFor(lang).filter(function (p) {
-        return !q || (p.title + ' ' + (p.excerpt || '') + ' ' + (p.body || '') + ' ' + (p.tags || []).join(' ')).toLowerCase().indexOf(q) > -1;
+        return !q || (p.title + ' ' + (p.excerpt || '') + ' ' + (p.body || p.html || '') + ' ' + (p.tags || []).join(' ')).toLowerCase().indexOf(q) > -1;
       });
       document.getElementById('post-index').innerHTML = postList(lang, list);
     });
@@ -298,9 +301,14 @@
     window.scrollTo(0, 0);
   }
 
-  Promise.all([load('content/site.json'), load('content/posts.json').catch(function () { return []; })])
+  Promise.all([load('content/site.json'), load('content/posts.json').catch(function () { return []; }),
+               load('content/passage.json').catch(function () { return []; })])
     .then(function (res) {
-      site = res[0]; posts = res[1] || [];
+      site = res[0];
+      // own posts first; Playful Passage issues (imported from Ghost) are added unless an own post uses the same slug
+      var own = res[1] || [], taken = {};
+      own.forEach(function (p) { taken[p.slug + '|' + (p.lang || '')] = 1; });
+      posts = own.concat((res[2] || []).filter(function (p) { return !taken[p.slug + '|' + p.lang]; }));
       window.addEventListener('hashchange', route);
       route();
     })

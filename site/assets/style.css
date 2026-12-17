@@ -210,3 +210,10 @@ a.m-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .items li.has-logo .item-logo { grid-row: 1 / span 2; width: 56px; height: 40px; object-fit: contain; align-self: center; }
 .items li.has-logo .item-text { grid-column: 2; }
 @media (prefers-color-scheme: dark) { .m-logo img, .item-logo { filter: invert(1) hue-rotate(180deg) brightness(1.1); } }
+
+/* imported Playful Passage issues */
+.prose figure { margin: 1.5em 0; }
+.prose figure img { margin: 0; }
+.prose figcaption { font-size: 14px; color: var(--muted); margin-top: .5em; }
+.prose p.bookmark { margin: .4em 0; }
+.post-source { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line, #ddd); font-size: 14px; color: var(--muted); }
