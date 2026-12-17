@@ -154,7 +154,7 @@
         var title = it.url
           ? '<a href="' + esc(it.url) + '"' + (/^https?:/.test(it.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(it.title) + '</a>'
           : '<span>' + esc(it.title) + '</span>';
-        return '<li><div class="item-head">' + title +
+        return '<li' + (it.logo ? ' class="has-logo"' : '') + '>' + (it.logo ? '<img class="item-logo" src="' + esc(it.logo) + '" alt="" loading="lazy">' : '') + '<div class="item-head">' + title +
           (it.meta ? '<span class="item-meta">' + esc(it.meta) + '</span>' : '') + '</div>' +
           (it.text ? '<div class="item-text">' + md.inline(it.text) + '</div>' : '') + '</li>';
       }).join('') + '</ul>';
@@ -206,7 +206,8 @@
       html += '<section class="m-cards" id="' + esc(s.id || '') + '"><p class="label">' + esc(s.title) + '</p>' +
         (s.body ? '<div class="prose">' + md.render(s.body) + '</div>' : '') +
         '<div class="m-grid">' + (s.items || []).map(function (it) {
-          var inner = (it.meta ? '<p class="m-meta">' + esc(it.meta) + '</p>' : '') + '<h3>' + esc(it.title) + '</h3>' +
+          var inner = '<div class="m-logo">' + (it.logo ? '<img src="' + esc(it.logo) + '" alt="' + esc(it.title) + ' Logo" loading="lazy">' : '') + '</div>' +
+            (it.meta ? '<p class="m-meta">' + esc(it.meta) + '</p>' : '') + '<h3>' + esc(it.title) + '</h3>' +
             (it.text ? '<p class="m-text">' + md.inline(it.text) + '</p>' : '') + (it.url ? '<span class="m-go">→</span>' : '');
           return it.url ? '<a class="m-card" href="' + esc(it.url) + '"' + (/^https?:/.test(it.url) ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>'
                         : '<div class="m-card">' + inner + '</div>';

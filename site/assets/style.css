@@ -201,3 +201,12 @@ a.m-card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .m-band .newsletter .ghost-signup, .m-band .newsletter .signup, .m-band .newsletter .pitch { grid-column: 1; grid-row: auto; }
   .m-band .newsletter .ghost-signup { margin-top: 12px; }
 }
+
+/* project logos – kept monochrome (black + the one red accent) */
+.m-logo { height: 64px; display: flex; align-items: center; margin-bottom: 14px; }
+.m-logo img { max-height: 64px; max-width: 180px; width: auto; object-fit: contain; }
+.m-card:has(.m-logo:empty) .m-logo { display: none; }
+.items li.has-logo { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; }
+.items li.has-logo .item-logo { grid-row: 1 / span 2; width: 56px; height: 40px; object-fit: contain; align-self: center; }
+.items li.has-logo .item-text { grid-column: 2; }
+@media (prefers-color-scheme: dark) { .m-logo img, .item-logo { filter: invert(1) hue-rotate(180deg) brightness(1.1); } }
