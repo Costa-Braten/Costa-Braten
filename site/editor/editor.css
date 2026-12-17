@@ -88,3 +88,6 @@ textarea::selection { background: rgba(25,166,247,.3); }
 #ph-ok { color: var(--ink); }
 .ph-zoom { display: flex; align-items: center; gap: 10px; }
 .ph-zoom input { width: 180px; accent-color: var(--ink); }
+#ph-canvas.drawing { cursor: crosshair; }
+#ph-shape.on { color: var(--accent); }
+.ph-zoom input#ph-soft { width: 110px; }
