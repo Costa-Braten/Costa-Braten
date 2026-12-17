@@ -1,0 +1,222 @@
+{
+  "name": "Daniel Geronimo Stofft",
+  "photo": "assets/uploads/daniel.jpg",
+  "email": "hello@danielstofft.com",
+  "languages": [
+    { "code": "de", "label": "de", "name": "Deutsch" },
+    { "code": "en", "label": "en", "name": "English" },
+    { "code": "es", "label": "es", "name": "Español" },
+    { "code": "fr", "label": "fr", "name": "Français" }
+  ],
+  "defaultLanguage": "de",
+  "social": [
+    { "label": "Playtipus Games", "url": "https://playtipus.games" },
+    { "label": "Gesprächsstofft", "url": "https://gespraechsstofft.de" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@derspringende" },
+    { "label": "Playful Passage", "url": "https://playfulpassage.substack.com" }
+  ],
+  "newsletter": {
+    "provider": "ghost",
+    "buttonColor": "#222222",
+    "buttonTextColor": "#FFFFFF"
+  },
+  "legacyAnchors": { "home": "de/", "de": "de/", "en": "en/", "es": "es/", "fr": "fr/" },
+  "content": {
+    "de": {
+      "title": "Daniel Geronimo Stofft: Systemische Therapie, Spieleentwicklung und Impro-Theater",
+      "description": "Daniel Geronimo Stofft: Psychotherapie & systemische Arbeit in Rosenheim. Daniel verbindet Theater, Improvisation & Spieleentwicklung (Playtipus Games) für neue Perspektiven.",
+      "kicker": "",
+      "tagline": "Daniel Geronimo Stofft",
+      "intro": "Ich gestalte [Spiele](https://playtipus.games), arbeite als systemischer [Psychotherapeut](https://gespraechsstofft.de) (i.A.), experimentiere mit [Podcasting](http://derspringen.de/) und liebe es zu improvisieren.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9) ist meine Heimatstadt und mein aktueller Wohnort.\n\nIch biete psychologische [Beratung](https://gespraechsstofft.de) (online oder offline im Raum Rosenheim).\n\nNeue Menschen kennenzulernen ist mir eine Freude! Schreib einfach ein [Hallo](mailto:hello@danielstofft.com).",
+      "cta": [],
+      "nav": { "blog": "texte" },
+      "sections": [
+        {
+          "id": "projekte",
+          "title": "was ich mache",
+          "body": "",
+          "position": "top",
+          "items": [
+            { "title": "Playtipus Games", "meta": "spiele", "url": "https://playtipus.games", "text": "Ich gestalte Spiele." },
+            { "title": "Gesprächsstofft", "meta": "therapie & beratung", "url": "https://gespraechsstofft.de", "text": "Systemische Psychotherapie (i.A.) und psychologische Beratung – online oder offline im Raum Rosenheim." },
+            { "title": "derspringen.de", "meta": "podcasting", "url": "http://derspringen.de/", "text": "Ich experimentiere mit Podcasting." },
+            { "title": "Improvisation", "meta": "theater", "url": "", "text": "Ich liebe es zu improvisieren." }
+          ]
+        }
+      ],
+      "newsletter": {
+        "label": "newsletter",
+        "title": "Playful Passage",
+        "text": "Ab und zu verschicke ich eine E-Mail mit verspielten Gedanken über das moderne Leben:",
+        "site": "https://www.playtipus.games/",
+        "link": "https://www.playtipus.games/tag/playful-passage/",
+        "linkLabel": "Alle Ausgaben lesen"
+      },
+      "pages": [
+        {
+          "slug": "kontakt",
+          "title": "kontakt",
+          "heading": "Schreib einfach ein Hallo.",
+          "inNav": true,
+          "newsletter": false,
+          "body": "Neue Menschen kennenzulernen ist mir eine Freude!\n\n- E-Mail: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Psychologische Beratung (online oder offline im Raum Rosenheim): [gespraechsstofft.de](https://gespraechsstofft.de)\n- Spiele: [playtipus.games](https://playtipus.games)\n- Ort: [Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+        }
+      ],
+      "blogTitle": "Texte",
+      "blogIntro": "Gedanken, Notizen und Fundstücke.",
+      "latestCount": 5,
+      "footer": "",
+      "labels": {
+        "latest": "neueste texte", "allPosts": "alle texte", "noPosts": "Hier erscheinen bald die ersten Texte.",
+        "search": "Texte durchsuchen …", "email": "E-Mail", "back": "zurück"
+      }
+    },
+    "en": {
+      "title": "Daniel Geronimo Stofft: Systemic Therapy, Game Design and Improv Theatre",
+      "description": "Daniel Geronimo Stofft: psychotherapy & systemic work in Rosenheim, Germany. Daniel combines theatre, improvisation & game design (Playtipus Games) for new perspectives.",
+      "kicker": "",
+      "tagline": "Daniel Geronimo Stofft",
+      "intro": "I design [games](https://playtipus.games), work as a systemic [psychotherapist](https://gespraechsstofft.de), experiment with [podcasting](https://www.youtube.com/@derspringende), and love to improvise.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9), Germany, is my home town and current place of residence.\n\nPsychological [Counseling](https://gespraechsstofft.de) – online and offline in Rosenheim.\n\nIt is a pleasure for me to connect with new people. So just write me a [hello](mailto:hello@danielstofft.com).",
+      "cta": [],
+      "nav": { "blog": "writing" },
+      "sections": [
+        {
+          "id": "projects",
+          "title": "what i do",
+          "body": "",
+          "position": "top",
+          "items": [
+            { "title": "Playtipus Games", "meta": "games", "url": "https://playtipus.games", "text": "I design games." },
+            { "title": "Gesprächsstofft", "meta": "therapy & counseling", "url": "https://gespraechsstofft.de", "text": "Systemic psychotherapy and psychological counseling – online and offline in Rosenheim." },
+            { "title": "derspringende", "meta": "podcasting", "url": "https://www.youtube.com/@derspringende", "text": "I experiment with podcasting." },
+            { "title": "Improvisation", "meta": "theatre", "url": "", "text": "I love to improvise." }
+          ]
+        }
+      ],
+      "newsletter": {
+        "label": "newsletter",
+        "title": "Playful Passage",
+        "text": "Sparingly, I send out an email with playful reflections about modern life:",
+        "site": "https://passage.playtipus.games/",
+        "link": "https://playfulpassage.substack.com",
+        "linkLabel": "Read past issues"
+      },
+      "pages": [
+        {
+          "slug": "contact",
+          "title": "contact",
+          "heading": "Just write me a hello.",
+          "inNav": true,
+          "newsletter": false,
+          "body": "It is a pleasure for me to connect with new people.\n\n- Email: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Psychological counseling (online and offline in Rosenheim): [gespraechsstofft.de](https://gespraechsstofft.de)\n- Games: [playtipus.games](https://playtipus.games)\n- Location: [Rosenheim, Germany](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+        }
+      ],
+      "blogTitle": "Writing",
+      "blogIntro": "Thoughts, notes and finds.",
+      "latestCount": 5,
+      "footer": "",
+      "labels": {
+        "latest": "latest writing", "allPosts": "all writing", "noPosts": "The first texts will appear here soon.",
+        "search": "Search …", "email": "Email", "back": "back"
+      }
+    },
+    "es": {
+      "title": "Daniel Geronimo Stofft: terapia sistémica, diseño de juegos e improvisación teatral",
+      "description": "Daniel Geronimo Stofft: psicoterapia y trabajo sistémico en Rosenheim (Alemania). Daniel combina teatro, improvisación y diseño de juegos (Playtipus Games) para abrir nuevas perspectivas.",
+      "kicker": "",
+      "tagline": "Daniel Geronimo Stofft",
+      "intro": "Diseño [juegos](https://playtipus.games), trabajo como [psicoterapeuta](https://gespraechsstofft.de) sistémico (en formación), experimento con el [podcasting](https://www.youtube.com/@derspringende) y me encanta improvisar.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9) (Alemania) es mi ciudad natal y mi lugar de residencia actual.\n\nOfrezco [asesoramiento psicológico y coaching](https://gespraechsstofft.de), en línea o en persona en Rosenheim.\n\nConocer gente nueva es un placer para mí. Escríbeme un [hola](mailto:hello@danielstofft.com) ([hello@danielstofft.com](mailto:hello@danielstofft.com)).",
+      "cta": [],
+      "nav": { "blog": "textos" },
+      "sections": [
+        {
+          "id": "proyectos",
+          "title": "lo que hago",
+          "body": "",
+          "position": "top",
+          "items": [
+            { "title": "Playtipus Games", "meta": "juegos", "url": "https://playtipus.games", "text": "Diseño juegos." },
+            { "title": "Gesprächsstofft", "meta": "terapia y coaching", "url": "https://gespraechsstofft.de", "text": "Psicoterapia sistémica (en formación), asesoramiento psicológico y coaching, en línea o en persona en Rosenheim." },
+            { "title": "derspringende", "meta": "podcasting", "url": "https://www.youtube.com/@derspringende", "text": "Experimento con el podcasting." },
+            { "title": "Improvisación", "meta": "teatro", "url": "", "text": "Me encanta improvisar." }
+          ]
+        }
+      ],
+      "newsletter": {
+        "label": "newsletter",
+        "title": "Playful Passage",
+        "text": "De vez en cuando envío un correo con reflexiones lúdicas sobre la vida moderna:",
+        "site": "https://passage.playtipus.games/",
+        "link": "https://playfulpassage.substack.com",
+        "linkLabel": "Leer ediciones anteriores"
+      },
+      "pages": [
+        {
+          "slug": "contacto",
+          "title": "contacto",
+          "heading": "Escríbeme un hola.",
+          "inNav": true,
+          "newsletter": false,
+          "body": "Conocer gente nueva es un placer para mí.\n\n- Correo: [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Asesoramiento psicológico y coaching (en línea o en persona en Rosenheim): [gespraechsstofft.de](https://gespraechsstofft.de)\n- Juegos: [playtipus.games](https://playtipus.games)\n- Lugar: [Rosenheim (Alemania)](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+        }
+      ],
+      "blogTitle": "Textos",
+      "blogIntro": "Pensamientos, notas y hallazgos.",
+      "latestCount": 5,
+      "footer": "",
+      "labels": {
+        "latest": "últimos textos", "allPosts": "todos los textos", "noPosts": "Pronto aparecerán aquí los primeros textos.",
+        "search": "Buscar …", "email": "Correo", "back": "volver"
+      }
+    },
+    "fr": {
+      "title": "Daniel Geronimo Stofft : thérapie systémique, conception de jeux et théâtre d'improvisation",
+      "description": "Daniel Geronimo Stofft : psychothérapie et travail systémique à Rosenheim (Allemagne). Daniel associe théâtre, improvisation et conception de jeux (Playtipus Games) pour ouvrir de nouvelles perspectives.",
+      "kicker": "",
+      "tagline": "Daniel Geronimo Stofft",
+      "intro": "Je conçois des [jeux](https://playtipus.games), je travaille comme [psychothérapeute](https://gespraechsstofft.de) systémique (en formation), j'expérimente le [podcasting](https://www.youtube.com/@derspringende) et j'adore improviser.\n\n[Rosenheim](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9), en Allemagne, est ma ville natale et mon lieu de résidence actuel.\n\nJe propose du [conseil psychologique et du coaching](https://gespraechsstofft.de), en ligne ou en présentiel à Rosenheim.\n\nRencontrer de nouvelles personnes est un plaisir pour moi. Écris-moi simplement un [bonjour](mailto:hello@danielstofft.com) ([hello@danielstofft.com](mailto:hello@danielstofft.com)).",
+      "cta": [],
+      "nav": { "blog": "textes" },
+      "sections": [
+        {
+          "id": "projets",
+          "title": "ce que je fais",
+          "body": "",
+          "position": "top",
+          "items": [
+            { "title": "Playtipus Games", "meta": "jeux", "url": "https://playtipus.games", "text": "Je conçois des jeux." },
+            { "title": "Gesprächsstofft", "meta": "thérapie & coaching", "url": "https://gespraechsstofft.de", "text": "Psychothérapie systémique (en formation), conseil psychologique et coaching, en ligne ou en présentiel à Rosenheim." },
+            { "title": "derspringende", "meta": "podcasting", "url": "https://www.youtube.com/@derspringende", "text": "J'expérimente le podcasting." },
+            { "title": "Improvisation", "meta": "théâtre", "url": "", "text": "J'adore improviser." }
+          ]
+        }
+      ],
+      "newsletter": {
+        "label": "newsletter",
+        "title": "Playful Passage",
+        "text": "De temps en temps, j'envoie un e-mail avec des réflexions ludiques sur la vie moderne :",
+        "site": "https://passage.playtipus.games/",
+        "link": "https://playfulpassage.substack.com",
+        "linkLabel": "Lire les éditions précédentes"
+      },
+      "pages": [
+        {
+          "slug": "contact",
+          "title": "contact",
+          "heading": "Écris-moi simplement un bonjour.",
+          "inNav": true,
+          "newsletter": false,
+          "body": "Rencontrer de nouvelles personnes est un plaisir pour moi.\n\n- E-mail : [hello@danielstofft.com](mailto:hello@danielstofft.com)\n- Conseil psychologique et coaching (en ligne ou en présentiel à Rosenheim) : [gespraechsstofft.de](https://gespraechsstofft.de)\n- Jeux : [playtipus.games](https://playtipus.games)\n- Lieu : [Rosenheim (Allemagne)](https://maps.app.goo.gl/qLkBPgMjHREgWBbJ9)"
+        }
+      ],
+      "blogTitle": "Textes",
+      "blogIntro": "Pensées, notes et trouvailles.",
+      "latestCount": 5,
+      "footer": "",
+      "labels": {
+        "latest": "derniers textes", "allPosts": "tous les textes", "noPosts": "Les premiers textes apparaîtront bientôt ici.",
+        "search": "Rechercher …", "email": "E-mail", "back": "retour"
+      }
+    }
+  }
+}

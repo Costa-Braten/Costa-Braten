@@ -1,0 +1,129 @@
+/* Minimal, calm, monochrome. Typography-first. */
+:root {
+  /* palette & type after thelightphone.com: white, #222, warm greys,
+     Futura PT (→ free: Jost) for display, Akkurat (→ free: Inter) for text */
+  --bg: #ffffff;
+  --fg: #222222;
+  --muted: #7a7a77;
+  --soft: #c6c5c2;
+  --line: #ebeae7;
+  --card: #f4f4f2;
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Jost", "Futura PT", Futura, "Century Gothic", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --w: 680px;
+  --radius: 0px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161616; --fg: #ededeb; --muted: #8f8f8b; --soft: #55554f; --line: #2a2a28; --card: #1f1f1e; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-weight: 300; font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .2s, opacity .2s; }
+a:hover { border-color: var(--fg); }
+img { max-width: 100%; height: auto; display: block; }
+.container { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
+.muted { color: var(--muted); }
+
+/* labels: small uppercase mono, widely tracked */
+.label, .nav a, .lang a, .brand, .btn, .post-date, .item-meta, .post-meta, .year, .footer-meta, .more {
+  font-family: var(--display); font-size: 17px; letter-spacing: .02em; text-transform: lowercase; font-weight: 500;
+}
+.post-date, .item-meta, .post-meta, .footer-meta { font-size: 15px; font-weight: 400; }
+.label { color: var(--muted); margin: 0 0 20px; }
+.label a { border: 0; }
+
+/* header */
+.site-header {
+  max-width: calc(var(--w) + 240px); margin: 0 auto; padding: 28px 24px;
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+}
+.brand { border: 0; font-weight: 600; font-size: 19px; }
+.nav { display: flex; gap: 22px; flex-wrap: wrap; flex: 1; }
+.nav a, .lang a { border: 0; color: var(--muted); }
+.nav a:hover, .nav a.active, .lang a:hover, .lang a.active { color: var(--fg); }
+.lang { display: flex; gap: 6px; align-items: center; color: var(--line); }
+.lang .sep { font-size: 15px; color: var(--soft); }
+
+/* hero */
+.hero { padding: 72px 0 56px; }
+.portrait { width: 132px; height: 132px; object-fit: cover; border-radius: 50%; margin-bottom: 40px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5.2vw, 46px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 28px; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 16px; }
+h3 { font-weight: 500; font-size: 18px; margin: 32px 0 8px; }
+.lead { font-size: 19px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+
+/* buttons */
+.btn {
+  display: inline-block; padding: 12px 24px; border-radius: 999px; background: var(--fg); color: var(--bg);
+  border: 1px solid var(--fg); cursor: pointer; transition: opacity .2s;
+}
+.btn:hover { opacity: .75; border-color: var(--fg); }
+.btn.ghost { background: transparent; color: var(--fg); }
+
+/* blocks */
+.block, .newsletter { padding: 48px 0; border-top: 1px solid var(--line); }
+.prose p { margin: 0 0 1.1em; }
+.prose a { border-bottom-color: var(--muted); }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose li { margin: .3em 0; }
+.prose blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 1px solid var(--fg); color: var(--muted); }
+.prose img { margin: 1.5em 0; }
+.prose code { font-family: var(--mono); font-size: .88em; background: var(--card); padding: 1px 5px; }
+.prose pre { background: var(--card); padding: 16px; overflow: auto; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+
+.items, .post-list { list-style: none; margin: 0; padding: 0; }
+.items li, .post-list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.items li:first-child, .post-list li:first-child { border-top: 1px solid var(--line); }
+.item-head, .post-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.item-head a, .post-list a { border: 0; }
+.item-head a:hover, .post-list a:hover .post-title { opacity: .6; }
+.item-head > :first-child, .post-title { font-weight: 400; }
+.item-meta, .post-date { color: var(--muted); white-space: nowrap; }
+.item-text, .post-excerpt { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+.more { border: 0; display: inline-block; margin-top: 20px; color: var(--muted); }
+.more:hover { color: var(--fg); }
+.year { color: var(--muted); margin: 40px 0 8px; }
+
+/* pages */
+.page { padding: 64px 0 40px; }
+.post-meta { color: var(--muted); margin: -12px 0 40px; }
+.post .prose { font-size: 18px; }
+.cover { margin: 0 0 40px; }
+.search {
+  width: 100%; margin: 8px 0 0; padding: 12px 0; font: inherit; color: var(--fg);
+  background: transparent; border: 0; border-bottom: 1px solid var(--line); outline: none;
+}
+.search:focus { border-color: var(--fg); }
+
+/* newsletter */
+.signup { display: flex; gap: 0; margin-top: 20px; max-width: 460px; }
+.signup input {
+  flex: 1; min-width: 0; padding: 14px 16px; font: inherit; font-size: 15px; color: var(--fg);
+  background: transparent; border: 1px solid var(--fg); border-right: 0; border-radius: 0; outline: none;
+}
+
+/* footer */
+.site-footer { padding: 56px 24px 64px; margin-top: 40px; border-top: 1px solid var(--line); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 20px; }
+.footer-links a { border: 0; color: var(--muted); font-size: 15px; }
+.footer-links a:hover { color: var(--fg); }
+.footer-meta { color: var(--muted); display: flex; gap: 20px; flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .site-header { gap: 16px; padding: 20px; }
+  .nav { order: 3; flex-basis: 100%; gap: 16px; }
+  .hero { padding: 40px 0 40px; }
+  .item-head, .post-list a { flex-direction: column; gap: 2px; }
+}
+
+.ghost-signup { max-width: 440px; min-height: 58px; margin-top: 8px; }
+.hero .prose p { margin-bottom: .9em; }
