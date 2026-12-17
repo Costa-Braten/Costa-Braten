@@ -362,11 +362,17 @@
       var thank = function () { if (failed || thanked) return; thanked = true; f.hidden = true; document.querySelector('.gb-thanks').hidden = false; };
       var who = f.author.value.trim(), text = ta.value.trim(), key = site.guestbookKey;
       // Web3Forms (fast) once a key is set, FormSubmit otherwise
+      var body;
+      if (key) {   // plain form data: no CORS preflight
+        body = new FormData();
+        [['access_key', key], ['subject', 'Gästebuch: ' + who], ['from_name', 'danielstofft.com'], ['name', who], ['message', text], ['seite', location.href]]
+          .forEach(function (kv) { body.append(kv[0], kv[1]); });
+      } else {
+        body = JSON.stringify({ _subject: 'Gästebuch: ' + who, _template: 'box', _captcha: 'false', name: who, message: text, seite: location.href });
+      }
       fetch(key ? 'https://api.web3forms.com/submit' : 'https://formsubmit.co/ajax/' + f.getAttribute('data-to'), {
-        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(key
-          ? { access_key: key, subject: 'Gästebuch: ' + who, from_name: 'danielstofft.com', name: who, message: text, seite: location.href }
-          : { _subject: 'Gästebuch: ' + who, _template: 'box', _captcha: 'false', name: who, message: text, seite: location.href })
+        method: 'POST', keepalive: true, body: body,
+        headers: key ? { Accept: 'application/json' } : { 'Content-Type': 'application/json', Accept: 'application/json' }
       }).then(thank, function () {
         if (thanked) return;
         failed = true; msg.textContent = msg.getAttribute('data-error'); btns.forEach(function (b) { b.disabled = false; });
