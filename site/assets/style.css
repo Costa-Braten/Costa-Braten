@@ -248,3 +248,28 @@ a.m-card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .m-band .newsletter .pitch { order: 2; margin-top: 10px; }
   .m-band .newsletter > p.nl-archive { order: 3; }
 }
+
+/* language picker: globe button with a small menu */
+.lang-pick { position: relative; }
+.lang-pick summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; color: var(--muted);
+  font-family: var(--font); font-size: 15px; font-weight: 600; padding: 6px 8px; border-radius: 6px; user-select: none; }
+.lang-pick summary::-webkit-details-marker { display: none; }
+.lang-pick summary:hover, .lang-pick[open] summary { color: var(--fg); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 150px; padding: 6px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.lang-menu a { display: block; padding: 8px 12px; border: 0; border-radius: 5px; color: var(--muted); font-family: var(--font); font-size: 15px; }
+.lang-menu a:hover { color: var(--fg); background: var(--card); }
+.lang-menu a.active { color: var(--fg); font-weight: 600; }
+
+/* deep black background (site.background = "black") */
+body.bg-black { --bg: #000; --fg: #f2f0ea; --muted: #8e8c86; --soft: #4a4945; --line: #1e1e1c; --card: #121211; --accent: #c4473f;
+  background: #000; color: var(--fg); }
+.bg-black .prose a { color: #fff;
+  background: linear-gradient(transparent 38%, rgba(196,71,63,.42) 38%, rgba(196,71,63,.42) 92%, transparent 92%); }
+.bg-black .prose a:hover { background: rgba(196,71,63,.55); }
+.bg-black .m-band { background: #0b0b0b; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.bg-black .m-band .label { color: #e07c74; }
+.bg-black .m-photo img { filter: brightness(.92) contrast(1.04); }
+.bg-black .lang-menu { box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.page.legal .prose p { white-space: pre-line; }
+.page.legal .prose h2 { font-size: 22px; margin-top: 1.6em; }
