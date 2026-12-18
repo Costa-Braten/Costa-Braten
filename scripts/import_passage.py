@@ -2,7 +2,7 @@
 """Import the Playful Passage newsletter issues from Ghost into site/content/passage.json.
 
 Uses the public Ghost Content API (read-only key, meant to be public).
-German issues carry the tag "playful-passage"; translations use the slug
+German issues carry the tag "playful-passage" or a slug like "n-22-..."; translations use the slug
 <german-slug>-en / -es / -fr. On any network error the existing file is kept.
 Standard library only.
 """
@@ -151,7 +151,9 @@ def main():
     by_slug = {p["slug"]: p for p in posts}
     out = []
     for p in posts:
-        if not any(t.get("slug") == "playful-passage" for t in p.get("tags") or []):
+        tagged = any(t.get("slug") == "playful-passage" for t in p.get("tags") or [])
+        # issues are also recognised by their name: "n. 22 ..." / "n.21 ..."
+        if not tagged and not re.match(r"^n-?\d+-", p["slug"]):
             continue
         if re.search(r"-(en|es|fr|is)$", p["slug"]):
             continue
