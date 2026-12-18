@@ -156,7 +156,9 @@ def issue_no(text):
 
 def substack_issues():
     """English issues from the public Substack feed, keyed by issue number."""
-    req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0 (site-import)"})
+    req = urllib.request.Request(FEED, headers={
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8"})
     with urllib.request.urlopen(req, timeout=30) as r:
         root = ET.fromstring(r.read())
     out = {}
@@ -172,10 +174,10 @@ def substack_issues():
     return out
 
 
-GT = "https://translate.googleapis.com/translate_a/t?client=gtx&sl=en&tl=%s&format=html"
+GT = "https://translate.googleapis.com/translate_a/t?client=gtx&sl=%s&tl=%s&format=html"
 
 
-def translate(text, lang):
+def translate(text, lang, src="en"):
     """Machine translation (Google, keyless). Splits long HTML on block boundaries."""
     parts, buf = [], ""
     for block in re.split(r"(?<=</p>)|(?<=</h2>)|(?<=</h3>)|(?<=</figure>)|(?<=</blockquote>)|(?<=</ul>)|(?<=</ol>)", text):
@@ -189,7 +191,7 @@ def translate(text, lang):
         data = urllib.parse.urlencode({"q": part}).encode()
         for attempt in range(3):
             try:
-                req = urllib.request.Request(GT % lang, data=data, headers={"User-Agent": "Mozilla/5.0"})
+                req = urllib.request.Request(GT % (src, lang), data=data, headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req, timeout=30) as r:
                     res = json.load(r)
                 break
@@ -212,6 +214,12 @@ def textonly(e):
     return dict(e, html=h.strip(), cover="")
 
 
+def keep_no(title, tr):
+    """Translate a title but keep the issue number ("n. 22 ") as it is."""
+    m = re.match(r"^(n[.\s-]*\d+\s*)(.*)$", title or "", re.S)
+    return m.group(1) + tr(m.group(2)) if m and m.group(2) else tr(title)
+
+
 def main():
     try:
         posts = fetch_all()
@@ -230,21 +238,21 @@ def main():
     except Exception:
         old = {}
 
-    def auto(en, lang):
-        """Spanish/French from English: reuse an earlier machine translation, else translate now."""
-        prev = old.get((en["slug"], lang))
-        if prev and prev.get("auto") == en["title"]:
+    def auto(base, lang, src="en"):
+        """Machine translation from base (English, or German as a last resort); reused while the title stays."""
+        prev = old.get((base["slug"], lang))
+        if prev and prev.get("auto") == base["title"]:
             return textonly(prev) if "substack.com" in prev.get("source", "") else prev
         try:
-            e = dict(en, lang=lang, auto=en["title"], title=translate(html.escape(en["title"]), lang),
-                     excerpt=html.unescape(translate(html.escape(en["excerpt"]), lang)) if en["excerpt"] else "",
-                     html=translate(en["html"], lang))
-            e["title"] = html.unescape(e["title"])
-            print("Translated %s into %s." % (en["slug"], lang))
+            e = dict(base, lang=lang, auto=base["title"], title=keep_no(base["title"], lambda t: html.unescape(translate(html.escape(t), lang, src))),
+                     excerpt=html.unescape(translate(html.escape(base["excerpt"]), lang, src)) if base["excerpt"] else "",
+                     html=translate(base["html"], lang, src))
+            print("Translated %s into %s." % (base["slug"], lang))
             return e
         except Exception as x:
-            print("Translation %s/%s skipped (%s); English is shown instead." % (en["slug"], lang, x))
+            print("Translation %s/%s skipped (%s)." % (base["slug"], lang, x))
             return prev
+
     out = []
     for p in posts:
         tagged = any(t.get("slug") == "playful-passage" for t in p.get("tags") or [])
@@ -259,6 +267,17 @@ def main():
             tr = by_slug.get(p["slug"] + "-" + l)
             if not tr and l == "en":
                 tr = subs.get(issue_no(p.get("title")) or issue_no(p["slug"]))
+            prev = old.get((p["slug"], l))
+            if not tr and l == "en" and prev and not prev.get("auto"):
+                out.append(prev)          # Substack unreachable: keep the English version fetched before
+                en = prev
+                continue
+            if not tr and l == "en":
+                e = auto(out[-1], "en", "de")   # last resort until Substack answers again
+                if e:
+                    out.append(e)
+                    en = e
+                continue
             if tr:
                 e = entry(tr, p["slug"], l)
                 if "substack.com" in e["source"]:
