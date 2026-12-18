@@ -302,6 +302,7 @@
       (p.tags && p.tags.length ? ' · ' + p.tags.map(esc).join(', ') : '') + '</p>' +
       (p.cover ? '<img class="cover" src="' + esc(p.cover) + '" alt="">' : '') +
       '<div class="prose">' + (p.html ? p.html : md.render(p.body)) + '</div>' +
+      (p.auto && c.labels.auto ? '<p class="post-source">' + esc(c.labels.auto) + '</p>' : '') +
       (p.source ? '<p class="post-source">' + esc(c.labels.original || 'Original') + ': <a href="' + esc(p.source) +
         '" target="_blank" rel="noopener">' + esc(p.source.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></p>' : '') +
       '</article>' + (isDeluxe() ? '<div class="m-band">' + newsletterBlock(lang, true) + '</div>' : newsletterBlock(lang, true));

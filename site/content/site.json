@@ -158,7 +158,8 @@
         "mailHello": "Hallo Daniel",
         "mailGuestbook": "Gästebuch-Eintrag",
         "guestbookEmpty": "Noch keine weiteren Einträge.",
-        "guestbook": "Gästebuch"
+        "guestbook": "Gästebuch",
+        "auto": "Maschinell übersetzt."
       },
       "showLatest": false
     },
@@ -279,7 +280,8 @@
         "mailHello": "Hello Daniel",
         "mailGuestbook": "Guestbook entry",
         "guestbookEmpty": "No further entries yet.",
-        "guestbook": "Guestbook"
+        "guestbook": "Guestbook",
+        "auto": "Machine-translated."
       },
       "showLatest": false
     },
@@ -400,7 +402,8 @@
         "mailHello": "Hola Daniel",
         "mailGuestbook": "Libro de visitas",
         "guestbookEmpty": "Aún no hay más entradas.",
-        "guestbook": "Libro de visitas"
+        "guestbook": "Libro de visitas",
+        "auto": "Traducción automática del inglés."
       },
       "showLatest": false
     },
@@ -521,7 +524,8 @@
         "mailHello": "Bonjour Daniel",
         "mailGuestbook": "Livre d’or",
         "guestbookEmpty": "Pas encore d’autres messages.",
-        "guestbook": "Livre d’or"
+        "guestbook": "Livre d’or",
+        "auto": "Traduction automatique depuis l’anglais."
       },
       "showLatest": false
     }

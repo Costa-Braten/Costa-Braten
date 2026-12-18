@@ -2,11 +2,15 @@
 """Import the Playful Passage newsletter issues from Ghost into site/content/passage.json.
 
 Uses the public Ghost Content API (read-only key, meant to be public).
-German issues carry the tag "playful-passage" or a slug like "n-22-..."; translations use the slug
+German issues carry the tag "playful-passage" or a slug like "n-22-...". English comes from Ghost
+(<slug>-en) or else from the Substack feed (matched by issue number); Spanish and French come from
+Ghost or else are machine-translated once from English and kept in the file.
+Translations in Ghost use the slug 
 <german-slug>-en / -es / -fr. On any network error the existing file is kept.
 Standard library only.
 """
-import html, json, os, re, sys, urllib.parse, urllib.request
+import html, json, os, re, sys, time, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 API = "https://playful-passage.ghost.io/ghost/api/content/posts/"
@@ -20,7 +24,7 @@ VOID = {"img", "br", "hr"}
 DROP = {"script", "style", "iframe", "form", "noscript", "svg", "button", "input", "video", "audio"}
 
 
-SKIP_CLASSES = ("kg-signup-card", "kg-cta-card", "kg-button-card", "kg-product-card", "kg-audio-card",
+SKIP_CLASSES = ("button-wrapper", "image-link-expand", "subscription-widget", "kg-signup-card", "kg-cta-card", "kg-button-card", "kg-product-card", "kg-audio-card",
                 "kg-video-card", "kg-embed-card", "kg-file-card", "kg-header-card")
 
 
@@ -142,6 +146,64 @@ def entry(p, slug, lang):
     }
 
 
+FEED = "https://playfulpassage.substack.com/feed"
+
+
+def issue_no(text):
+    m = re.match(r"^n[.\s-]*(\d+)\b", (text or "").strip(), re.I)
+    return int(m.group(1)) if m else None
+
+
+def substack_issues():
+    """English issues from the public Substack feed, keyed by issue number."""
+    req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0 (site-import)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        root = ET.fromstring(r.read())
+    out = {}
+    for it in root.iter("item"):
+        n = issue_no(it.findtext("title"))
+        if n is None or n in out:
+            continue
+        enc = it.find("enclosure")
+        out[n] = {"title": (it.findtext("title") or "").strip(),
+                  "html": it.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "",
+                  "custom_excerpt": it.findtext("description") or "", "url": it.findtext("link") or "",
+                  "feature_image": enc.get("url") if enc is not None else ""}
+    return out
+
+
+GT = "https://translate.googleapis.com/translate_a/t?client=gtx&sl=en&tl=%s&format=html"
+
+
+def translate(text, lang):
+    """Machine translation (Google, keyless). Splits long HTML on block boundaries."""
+    parts, buf = [], ""
+    for block in re.split(r"(?<=</p>)|(?<=</h2>)|(?<=</h3>)|(?<=</figure>)|(?<=</blockquote>)|(?<=</ul>)|(?<=</ol>)", text):
+        if buf and len(buf) + len(block) > 3500:
+            parts.append(buf); buf = ""
+        buf += block
+    if buf:
+        parts.append(buf)
+    out = []
+    for part in parts:
+        data = urllib.parse.urlencode({"q": part}).encode()
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(GT % lang, data=data, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    res = json.load(r)
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
+                time.sleep(3 * (attempt + 1))
+        t = res[0] if isinstance(res, list) else res
+        out.append(t[0] if isinstance(t, list) else t)
+        time.sleep(0.6)
+    s = "".join(out)
+    return re.sub(r"\s+([,.;:!?])", r"\1", s)
+
+
 def main():
     try:
         posts = fetch_all()
@@ -149,6 +211,32 @@ def main():
         print("Playful Passage import skipped (%s); keeping existing file." % e)
         return 0
     by_slug = {p["slug"]: p for p in posts}
+    try:
+        subs = substack_issues()
+    except Exception as e:
+        print("Substack feed skipped (%s)." % e)
+        subs = {}
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            old = {(e["slug"], e["lang"]): e for e in json.load(f)}
+    except Exception:
+        old = {}
+
+    def auto(en, lang):
+        """Spanish/French from English: reuse an earlier machine translation, else translate now."""
+        prev = old.get((en["slug"], lang))
+        if prev and prev.get("auto") == en["title"]:
+            return prev
+        try:
+            e = dict(en, lang=lang, auto=en["title"], title=translate(html.escape(en["title"]), lang),
+                     excerpt=html.unescape(translate(html.escape(en["excerpt"]), lang)) if en["excerpt"] else "",
+                     html=translate(en["html"], lang))
+            e["title"] = html.unescape(e["title"])
+            print("Translated %s into %s." % (en["slug"], lang))
+            return e
+        except Exception as x:
+            print("Translation %s/%s skipped (%s); English is shown instead." % (en["slug"], lang, x))
+            return prev
     out = []
     for p in posts:
         tagged = any(t.get("slug") == "playful-passage" for t in p.get("tags") or [])
@@ -158,10 +246,21 @@ def main():
         if re.search(r"-(en|es|fr|is)$", p["slug"]):
             continue
         out.append(entry(p, p["slug"], "de"))
+        en = None
         for l in LANGS:
             tr = by_slug.get(p["slug"] + "-" + l)
+            if not tr and l == "en":
+                tr = subs.get(issue_no(p.get("title")) or issue_no(p["slug"]))
             if tr:
-                out.append(entry(tr, p["slug"], l))
+                e = entry(tr, p["slug"], l)
+                e["date"] = e["date"] or (p.get("published_at") or "")[:10]
+                out.append(e)
+                if l == "en":
+                    en = e
+            elif en:
+                e = auto(en, l)
+                if e:
+                    out.append(e)
     # links between issues stay on this site
     internal = {}
     for e in out:
