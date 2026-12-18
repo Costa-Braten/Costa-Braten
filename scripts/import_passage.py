@@ -204,6 +204,14 @@ def translate(text, lang):
     return re.sub(r"\s+([,.;:!?])", r"\1", s)
 
 
+def textonly(e):
+    """Substack issues and their translations: text only, no pictures."""
+    h = re.sub(r"<figure>.*?</figure>", "", e["html"], flags=re.S)
+    h = re.sub(r"<a [^>]*>\s*(<img[^>]*>\s*)+</a>|<img[^>]*>", "", h)
+    h = re.sub(r"<(p|a|figcaption)>\s*</\1>", "", h)
+    return dict(e, html=h.strip(), cover="")
+
+
 def main():
     try:
         posts = fetch_all()
@@ -226,7 +234,7 @@ def main():
         """Spanish/French from English: reuse an earlier machine translation, else translate now."""
         prev = old.get((en["slug"], lang))
         if prev and prev.get("auto") == en["title"]:
-            return prev
+            return textonly(prev) if "substack.com" in prev.get("source", "") else prev
         try:
             e = dict(en, lang=lang, auto=en["title"], title=translate(html.escape(en["title"]), lang),
                      excerpt=html.unescape(translate(html.escape(en["excerpt"]), lang)) if en["excerpt"] else "",
@@ -253,6 +261,8 @@ def main():
                 tr = subs.get(issue_no(p.get("title")) or issue_no(p["slug"]))
             if tr:
                 e = entry(tr, p["slug"], l)
+                if "substack.com" in e["source"]:
+                    e = textonly(e)
                 e["date"] = e["date"] or (p.get("published_at") or "")[:10]
                 out.append(e)
                 if l == "en":
