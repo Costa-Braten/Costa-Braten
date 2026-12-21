@@ -1,0 +1,33 @@
+name: Pages HTTPS check
+# Manual: shows the GitHub Pages domain and certificate status; with "renew" it
+# re-saves the custom domain so GitHub requests the certificate again.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "status, renew or enforce"
+        default: status
+permissions:
+  pages: write
+  contents: read
+jobs:
+  https:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Status
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api repos/${{ github.repository }}/pages --jq '{cname, status, https_enforced, https_certificate, build_type}' || true
+          gh api repos/${{ github.repository }}/pages/health --jq '.domain | {host, dns_resolves, is_pointed_to_github_pages_ip, is_https_eligible, enforces_https, caa_error, responds_to_https, is_valid}' || true
+      - name: Renew certificate (re-save domain)
+        if: inputs.action == 'renew'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api -X PUT repos/${{ github.repository }}/pages -F cname=null
+          sleep 10
+          gh api -X PUT repos/${{ github.repository }}/pages -f cname=danielstofft.com
+          gh api repos/${{ github.repository }}/pages --jq '{cname, https_certificate}'
+      - name: Enforce HTTPS
+        if: inputs.action == 'enforce'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh api -X PUT repos/${{ github.repository }}/pages -F https_enforced=true && gh api repos/${{ github.repository }}/pages --jq '{https_enforced}'
