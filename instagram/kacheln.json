@@ -13,5 +13,5 @@
  {"id": "p3-ei", "welt": "playtipus", "seed": 13, "format": "karussell", "motiv": "ei", "oben": ["hier brütet"], "unten": ["was."]},
  {"id": "p4-karten", "welt": "playtipus", "seed": 20, "format": "bild", "motiv": "karten", "unten": ["zieh eine."]},
  {"id": "p5-tisch", "welt": "playtipus", "seed": 27, "format": "reel", "motiv": "pizza", "oben": ["Pizza zählt"], "unten": ["als Spielzug."]},
- {"id": "p6-fuenfzig", "welt": "playtipus", "seed": 33, "format": "karussell", "motiv": "schachtel", "oben": ["Nummer 21"], "unten": ["von 50"]}
+ {"id": "p6-fuenfzig", "welt": "playtipus", "seed": 33, "format": "karussell", "motiv": "schachtel", "oben": ["wird noch"], "unten": ["gemalt."]}
 ]

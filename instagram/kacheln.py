@@ -25,7 +25,7 @@ def html(k):
     buf = io.BytesIO(); (fluss if k.get('welt') == 'playtipus' else brett)(k['seed']).save(buf, 'PNG')
     return f'''<meta charset="utf-8"><style>@font-face{{font-family:G;src:url(data:font/woff2;base64,{b64(SCHRIFT)})}}*{{margin:0}}text{{font-family:G;fill:{T};stroke:{T};stroke-width:7;stroke-linejoin:round}}</style>
 <svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display:block"><defs>
-<filter id="wackel"><feTurbulence baseFrequency=".008" numOctaves="2" seed="{k['seed']}"/><feDisplacementMap in="SourceGraphic" scale="22"/></filter>
+<filter id="wackel"><feTurbulence baseFrequency=".004" numOctaves="1" seed="{k['seed']}"/><feDisplacementMap in="SourceGraphic" scale="34"/></filter>
 <filter id="schatten"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-opacity=".4"/></filter>
 <filter id="sticker" x="0" y="0" width="{W}" height="{H}" filterUnits="userSpaceOnUse"><feMorphology in="SourceAlpha" operator="dilate" radius="27"/><feGaussianBlur stdDeviation="10"/>
 <feComponentTransfer result="rand"><feFuncA type="linear" slope="14" intercept="-5"/></feComponentTransfer><feFlood flood-color="{CREME}"/><feComposite in2="rand" operator="in" result="papier"/>
