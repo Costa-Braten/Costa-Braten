@@ -1,11 +1,17 @@
 [
- {"id": "01-bruder", "seed": 3, "format": "reel", "foto": true, "oben": ["2 Tage mehr", "pro Woche"], "woche": "Fisch oder Angler?"},
+ {"id": "01-bruder", "seed": 3, "format": "reel", "foto": true, "oben": ["zwei Tage mehr", "pro Woche"], "woche": "Fisch oder Angler?"},
  {"id": "02-fisch", "seed": 8, "format": "karussell", "motiv": "fisch", "unten": ["Fisch oder", "Angler?"], "woche": "Fisch oder Angler?"},
  {"id": "03-handy", "seed": 14, "format": "bild", "motiv": "handy", "unten": ["wer scrollt", "hier wen?"], "woche": "Fisch oder Angler?"},
  {"id": "04-maske", "seed": 21, "format": "karussell", "motiv": "maske", "unten": ["ehrlicher", "als du"], "woche": "Die Maske"},
- {"id": "05-runde", "seed": 25, "format": "reel", "motiv": "runde", "oben": ["Teamtreffen"], "unten": ["in meinem Kopf"], "woche": "Die Maske"},
+ {"id": "05-runde", "seed": 25, "format": "reel", "motiv": "runde", "oben": ["Teamsitzung"], "unten": ["in meinem Kopf"], "woche": "Die Maske"},
  {"id": "06-otter", "seed": 32, "format": "bild", "motiv": "otter", "oben": ["heute spiel ich:"], "unten": ["Otter."], "woche": "Die Maske"},
  {"id": "07-tueren", "seed": 41, "format": "karussell", "motiv": "tueren", "oben": ["entweder oder?"], "unten": ["weder noch."], "woche": "Du bist am Zug"},
  {"id": "08-zug", "seed": 47, "format": "reel", "oben": ["du bist", "am Zug"], "woche": "Du bist am Zug", "motiv": "daniel"},
- {"id": "09-bauer", "seed": 55, "format": "bild", "motiv": "bauer", "unten": ["Pause ist auch", "ein Zug."], "woche": "Du bist am Zug"}
+ {"id": "09-bauer", "seed": 55, "format": "bild", "motiv": "bauer", "unten": ["Pause ist auch", "ein Zug."], "woche": "Du bist am Zug"},
+ {"id": "p1-schnabeltier", "welt": "playtipus", "seed": 4, "format": "bild", "motiv": "schnabeltier", "unten": ["absurd.", "aber echt."]},
+ {"id": "p2-ernst", "welt": "playtipus", "seed": 9, "format": "reel", "motiv": "ernst", "oben": ["bleib mal"], "unten": ["ernst."]},
+ {"id": "p3-ei", "welt": "playtipus", "seed": 13, "format": "karussell", "motiv": "ei", "oben": ["hier brütet"], "unten": ["was."]},
+ {"id": "p4-karten", "welt": "playtipus", "seed": 20, "format": "bild", "motiv": "karten", "unten": ["zieh eine."]},
+ {"id": "p5-tisch", "welt": "playtipus", "seed": 27, "format": "reel", "motiv": "pizza", "oben": ["Pizza zählt"], "unten": ["als Spielzug."]},
+ {"id": "p6-fuenfzig", "welt": "playtipus", "seed": 33, "format": "karussell", "motiv": "schachtel", "oben": ["Nummer 21"], "unten": ["von 50"]}
 ]
